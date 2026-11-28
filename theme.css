@@ -1,0 +1,50 @@
+/* Wine and antique gold invitation suite */
+:root{--wine:#4b1424;--gold:#c5a15d;--cream:#fff5e7;--ink:#f5e7d0}
+body{background:#3b101e;color:var(--ink)}
+.music{top:14px;background:#4b1424ef;color:#f7e8ca;border-color:var(--gold)}
+.opening{min-height:100svh;padding:30px 18px;background:radial-gradient(ellipse at center,#64283a 0%,#4b1424 58%,#320d19 100%);color:var(--cream);cursor:pointer}
+.opening:before,.opening:after{border-color:#b99555}
+.cover{width:min(440px,88vw);min-height:min(720px,82svh);padding:54px 28px 38px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #b99555;outline:1px solid #b9955555;outline-offset:8px;box-shadow:0 24px 70px #17060c88;background:linear-gradient(155deg,#571d30,#431321 60%,#511a2d);z-index:1;transition:opacity .45s,transform .65s}
+.cover .ganesh{color:#d2ad68;font-size:20px;margin-bottom:22px}
+.cover .eyebrow{color:#d2ad68;margin:4px 0 12px}
+.cover h1{font-family:'Cormorant Garamond',serif;color:#f4e6d5;font-size:clamp(48px,12vw,72px);line-height:.82;margin:0;font-weight:500}
+.cover h1 span{display:inline-block;color:#d0aa63;font-family:'Great Vibes',cursive;font-size:.64em;font-weight:400;margin:12px}
+.cover-scroll{width:min(310px,80%);height:42px;border-radius:24px;border:1px solid #d6b879;background:linear-gradient(180deg,#f1d8aa,#c99c5e 45%,#f2dbac 52%,#ad7a3e);box-shadow:0 8px 16px #1d070e66;margin:35px 0 22px;position:relative}
+.cover-scroll:before,.cover-scroll:after{content:'';position:absolute;top:-5px;width:18px;height:50px;border-radius:9px;background:repeating-linear-gradient(0deg,#b23e32 0 5px,#e4b85c 5px 9px);border:1px solid #e4bd72}
+.cover-scroll:before{left:14px}.cover-scroll:after{right:14px}
+.cover-scroll span{position:absolute;left:50%;top:-5px;transform:translateX(-50%);height:50px;width:50px;border-radius:50%;background:radial-gradient(circle,#e8c77f 0 38%,#a4753b 40% 46%,#efd494 49% 64%,#a8773e 67%);box-shadow:0 1px 8px #3b101e88}
+.cover-date{font-size:21px;font-style:italic;color:#e3c789;margin:0 0 24px}
+.cover-hint{font:600 10px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d2ad68;margin:8px 0 0}
+.scroll{display:none;width:min(670px,88vw);filter:drop-shadow(0 12px 24px #17060c88)}
+.unrolled .cover,.unrolled .scroll{display:none}
+.opening:not(.unrolled) #open,.opening.unrolled #open{display:none}
+.couple-hero{display:none}
+.opening.unrolled{display:block;min-height:0;padding:0;overflow:visible;background:#35101c}
+.opening.unrolled:before,.opening.unrolled:after{display:none}
+.opening.unrolled .couple-hero{display:grid;min-height:100svh;position:relative;overflow:hidden;place-items:center;text-align:center;isolation:isolate}
+.couple-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,#240a15b8 0%,#35101c45 44%,#21091288 100%);z-index:-1}
+.hero-copy{width:min(760px,100%);padding:72px 24px 35px;color:#fff1dd;text-shadow:0 2px 18px #19060dcc}
+.hero-copy .ganesh{color:#e4c783;font-size:clamp(18px,3vw,24px)}
+.hero-copy .eyebrow{color:#f0d99e;margin:14px 0}
+.hero-copy h2{color:#fff3df;font-size:clamp(48px,10vw,86px);line-height:.96;margin:18px 0 12px}
+.hero-copy h2 i{font-family:'Great Vibes',cursive;color:#e0bd72;font-weight:400}
+.hero-copy .cover-date{color:#f0d99e}
+.scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:clamp(50px,13vh,130px);font:600 10px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#fff1dd;text-decoration:none}
+.scroll-cue span{font-size:25px;animation:float 2s ease-in-out infinite}
+.paper{color:#f4e6d5;background:linear-gradient(140deg,#5a2032,#421321 50%,#552033);border-color:#c5a15d}
+.ganesh,.dev,.blessing{color:#e0c17e}
+.eyebrow{color:#d2ad68}.family,h1,.date{color:#f2dfc2}
+.weds,.names em{color:#d2ad68}
+.copy,.small,.hint{color:#efdfca}
+button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
+.welcome,.rsvp{background:radial-gradient(ellipse,#5b2234,#3d111f 78%);color:#f5e7d0}
+.event{background-color:#4b1424;color:#f5e7d0}
+.ganesh-event{background:radial-gradient(circle,#592235,#3b111e)}
+.mehendi-event{background:radial-gradient(circle,#543326,#351b20)}
+.sangeet-event{background:radial-gradient(circle,#632b38,#3b111e)}
+.wedding-event{background:radial-gradient(circle,#5c2833,#39121d)}
+.event:before{border-color:#b99555}.event h2,.details b,.rsvp h3{color:#f2dfc2}
+.pill{border-color:#d2ad68;color:#f0dba9}.schedule div{border-color:#b9955577}.schedule b{color:#efd8a4}
+.rsvp p,.rsvp h2{color:#f5e7d0}a{color:#e4c886}
+.opening.hidden{display:none}
