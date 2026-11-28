@@ -80,3 +80,72 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .invite-letter .weds{font-size:clamp(30px,6vw,42px);color:#a65d43;margin:1px 0}
 .invite-date{font-size:clamp(20px,4vw,25px);font-weight:600;color:#7b4328;margin:12px 0 4px}
 @media(min-width:700px){.invite-letter{min-height:max(100svh,1080px);background-size:auto 100%}}
+.ganesh-event{display:block;min-height:max(100svh,900px);padding:0;background:#64051e url('assets/ganesh-sthapna-background.png') center center / 100% 100% no-repeat;color:#fff0c7}
+.ganesh-event:before{display:none}
+.ganesh-event .event-inner{width:min(680px,100%);min-height:100svh;margin:auto;padding:21svh 24px 55px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff0c7;text-shadow:0 2px 8px #4c071c}
+.ganesh-invocation{font-family:'Noto Serif Devanagari',serif;font-size:clamp(19px,4.8vw,25px);font-weight:600;color:#ffe19a;margin:0 0 14px}
+.ganesh-event .eyebrow{color:#ffd477;font-size:11px;letter-spacing:2.5px;margin:8px 0}
+.ganesh-event h2{color:#ffe9bd;font-size:clamp(38px,9vw,60px);line-height:.95;margin:8px 0 16px}
+.ganesh-schedule{width:min(390px,100%);margin:4px auto 18px}
+.ganesh-schedule div{display:flex;flex-direction:column;gap:5px;padding:14px 12px;border-bottom:1px solid #ffd47799;background:#58092355}
+.ganesh-schedule b{font:600 20px Inter,sans-serif;color:#ffe19a}
+.ganesh-schedule span{font-size:20px;color:#fff0d2}
+.ganesh-venue{display:flex;flex-direction:column;gap:5px;padding:12px 28px;background:#58092355;border:1px solid #ffd47788;color:#fff0d2}
+.ganesh-venue b{font:600 11px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffd477}
+.ganesh-venue span{font-size:21px}
+@media(min-width:700px){.ganesh-event{background-size:auto 100%}}
+.mehendi-event{min-height:max(90svh,800px);padding:0;background:linear-gradient(#52764b22,#52764b22),url('assets/mehendi-background.jpeg') center center / 100% 100% no-repeat;color:#3b5c40}
+.mehendi-event:before{display:none}
+.mehendi-event .event-inner{width:min(680px,100%);min-height:90svh;padding:20svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#38583c;text-shadow:0 1px 3px #ffffffaa}
+.mehendi-invocation{font-family:'Noto Serif Devanagari',serif;font-size:clamp(19px,4.8vw,25px);font-weight:600;color:#456a43;margin:0 0 14px}
+.mehendi-event .eyebrow{color:#496c43;font-size:11px;letter-spacing:2.5px;margin:8px 0}
+.mehendi-event h2{font-size:clamp(38px,9vw,60px);line-height:.95;color:#426b48;margin:10px 0 25px}
+.mehendi-details{display:flex;flex-direction:column;gap:8px;padding:14px 28px;background:#eaf2dccc;border:1px solid #718b56;color:#3b5c40}
+.mehendi-details b{font:600 18px Inter,sans-serif;color:#3c6643}
+.mehendi-details span{font-size:22px;color:#496e47}
+@media(min-width:700px){.mehendi-event{background-size:auto 100%}}
+.sangeet-event{min-height:100svh;padding:0;background:#10101a url('assets/sagai-sangeet-background.jpeg') center center / 100% 100% no-repeat;color:#fff4df}
+.sangeet-event:before{display:none}
+.sangeet-event .event-inner{width:min(680px,100%);min-height:100svh;padding:17svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff3dc;text-shadow:0 2px 8px #0009}
+.sangeet-invocation{font-family:'Noto Serif Devanagari',serif;font-size:clamp(19px,4.8vw,25px);font-weight:600;color:#ffe19a;margin:0 0 12px}
+.sangeet-event .eyebrow{color:#f1d79d;font-size:11px;letter-spacing:2px;margin:8px 0}
+.sangeet-event h2{font-size:clamp(38px,9vw,60px);line-height:.95;color:#fff0d6;margin:8px 0 17px}
+.sangeet-event h2 i{color:#eccb85}
+.sangeet-schedule{width:min(400px,100%);margin:0 auto 15px;display:grid;gap:8px}
+.sangeet-schedule div{display:flex;flex-direction:column;gap:4px;padding:11px 14px;border:1px solid #e5c77a99;background:#11101bb8}
+.sangeet-schedule b{font:600 18px Inter,sans-serif;color:#ffe29e}
+.sangeet-schedule span{font-size:18px;color:#fff3df}
+.sangeet-venue{display:flex;flex-direction:column;gap:4px;padding:10px 25px;border:1px solid #e5c77a99;background:#11101bb8}
+.sangeet-venue b{font:600 17px Inter,sans-serif;color:#ffe29e}
+.sangeet-venue span{font-size:17px;color:#fff3df}
+@media(min-width:700px){.sangeet-event{background-size:auto 100%}}
+.haldi-event{min-height:100svh;padding:0;background:#f8e7cf url('assets/haldi-background.jpeg') center center / 100% 100% no-repeat;color:#554d37}
+.haldi-event:before{display:none}
+.haldi-event .event-inner{width:min(680px,100%);min-height:100svh;padding:13svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#4d5037;text-shadow:0 1px 2px #fff8e8}
+.haldi-event .eyebrow{color:#77733e;font-size:11px;letter-spacing:2px;margin:8px 0}
+.haldi-event h2{font-size:clamp(38px,9vw,60px);line-height:.95;color:#68763d;margin:10px 0 24px}
+.haldi-details{display:flex;flex-direction:column;gap:7px;padding:13px 28px;background:#fff4dbcc;border:1px solid #b29a56;color:#535639}
+.haldi-details b{font:600 18px Inter,sans-serif;color:#68763d}
+.haldi-details span{font-size:20px;color:#565b3f}
+@media(min-width:700px){.haldi-event{background-size:auto 100%}}
+.wedding-event{min-height:100svh;padding:0;background:#102d4b url('assets/wedding-ceremony-background.jpeg') center center / 100% 100% no-repeat;color:#fff2db}
+.wedding-event:before{display:none}
+.wedding-event .event-inner{width:min(700px,100%);min-height:100svh;padding:18svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff2db;text-shadow:0 2px 8px #07172dcc}
+.wedding-event .eyebrow{color:#ffe29b;font-size:11px;letter-spacing:2px;margin:8px 0}
+.wedding-event h2{font-size:clamp(38px,9vw,60px);line-height:.95;color:#fff0d5;margin:8px 0 17px}
+.wedding-schedule{width:min(400px,100%);display:grid;gap:8px;margin:0 auto 14px}
+.wedding-schedule div{display:flex;flex-direction:column;gap:4px;padding:11px 14px;border:1px solid #f0d58a99;background:#0b2744c9}
+.wedding-schedule b{font:600 18px Inter,sans-serif;color:#ffe29b}
+.wedding-schedule span{font-size:18px;color:#fff2db}
+.wedding-venue{display:flex;flex-direction:column;gap:4px;padding:10px 24px;border:1px solid #f0d58a99;background:#0b2744c9}
+.wedding-venue b{font:600 12px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffe29b}
+.wedding-venue span{font-size:17px;color:#fff2db}
+@media(min-width:700px){.wedding-event{background-size:auto 100%}}
+.rsvp{background:#fff4df url('assets/rsvp-background.png') center center / 100% 100% no-repeat;color:#4b1424}
+.rsvp .blessing{display:none}
+.rsvp .eyebrow{color:#9a6630}
+.rsvp h2,.rsvp h3{color:#5a2930}
+.rsvp p{color:#57352b}
+.rsvp .names{color:#5a2930}
+.rsvp .names em{color:#b47a37}
+.rsvp .rule{color:#b47a37}
