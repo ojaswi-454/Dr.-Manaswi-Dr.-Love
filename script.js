@@ -6,6 +6,19 @@ const song = document.getElementById('song');
 const music = document.getElementById('music');
 let playing = false;
 
+if ('mediaSession' in navigator && 'MediaMetadata' in window) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: 'Madhanya',
+    artist: 'Dr. Manaswi & Dr. Love',
+    album: 'Wedding Invitation',
+    artwork: [{
+      src: new URL('assets/og-couple.jpg', document.baseURI).href,
+      sizes: '1169x1150',
+      type: 'image/jpeg'
+    }]
+  });
+}
+
 function updateMusicButton() {
   music.innerHTML = playing ? '♫ <span>Pause song</span>' : '♫ <span>Play song</span>';
 }
@@ -48,6 +61,13 @@ music.addEventListener('click', async () => {
 
 song.addEventListener('play', () => { playing = true; updateMusicButton(); });
 song.addEventListener('pause', () => { playing = false; updateMusicButton(); });
+
+function pauseWhenPageLeavesView() {
+  if (document.hidden || document.visibilityState === 'hidden') song.pause();
+}
+
+document.addEventListener('visibilitychange', pauseWhenPageLeavesView);
+window.addEventListener('pagehide', pauseWhenPageLeavesView);
 
 // Try audible autoplay immediately; some browsers require the visitor's first tap.
 playSong();

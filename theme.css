@@ -21,16 +21,11 @@ body{background:#3b101e;color:var(--ink)}
 .couple-hero{display:none}
 .opening.unrolled{display:block;min-height:0;padding:0;overflow:visible;background:#35101c}
 .opening.unrolled:before,.opening.unrolled:after{display:none}
-.opening.unrolled .couple-hero{display:grid;min-height:100svh;position:relative;overflow:hidden;place-items:center;text-align:center;isolation:isolate}
-.couple-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,#240a15b8 0%,#35101c45 44%,#21091288 100%);z-index:-1}
-.hero-copy{width:min(760px,100%);padding:72px 24px 35px;color:#fff1dd;text-shadow:0 2px 18px #19060dcc}
-.hero-copy .ganesh{color:#e4c783;font-size:clamp(18px,3vw,24px)}
-.hero-copy .eyebrow{color:#f0d99e;margin:14px 0}
-.hero-copy h2{color:#fff3df;font-size:clamp(48px,10vw,86px);line-height:.96;margin:18px 0 12px}
-.hero-copy h2 i{font-family:'Great Vibes',cursive;color:#e0bd72;font-weight:400}
-.hero-copy .cover-date{color:#f0d99e}
-.scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:clamp(50px,13vh,130px);font:600 10px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#fff1dd;text-decoration:none}
+.opening.unrolled .couple-hero{display:grid;min-height:100svh;height:100svh;position:relative;overflow:hidden;place-items:center;text-align:center;background:#f3ded6 url('assets/invitation-background.svg') center center / auto 100% no-repeat}
+.hero-copy{width:min(760px,100%);height:100%;padding:clamp(130px,20vh,205px) 24px 30px;display:flex;flex-direction:column;align-items:center;color:#9e5540}
+.hero-copy h2{color:#a75e43;font-family:'Cormorant Garamond',serif;font-size:clamp(48px,11vw,86px);line-height:.9;margin:8px 0;font-weight:500;text-shadow:0 1px #fff8f0}
+.hero-copy .weds{color:#a75e43;font-family:'Great Vibes',cursive;font-size:clamp(32px,7vw,54px);margin:2px 0}
+.scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:auto;padding-bottom:clamp(30px,6vh,65px);font:600 10px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#7d594d;text-decoration:none}
 .scroll-cue span{font-size:25px;animation:float 2s ease-in-out infinite}
 .paper{color:#f4e6d5;background:linear-gradient(140deg,#5a2032,#421321 50%,#552033);border-color:#c5a15d}
 .ganesh,.dev,.blessing{color:#e0c17e}
