@@ -1,5 +1,3 @@
-const scroll = document.getElementById('scroll');
-const openButton = document.getElementById('open');
 const opening = document.getElementById('opening');
 const programme = document.getElementById('programme');
 const song = document.getElementById('song');
@@ -34,17 +32,10 @@ async function playSong() {
 }
 
 function advanceInvitation() {
-  if (scroll.classList.contains('opened')) return;
-  scroll.classList.add('opened');
+  if (opening.classList.contains('unrolled')) return;
   opening.classList.add('unrolled');
   programme.classList.remove('hidden');
-  openButton.textContent = 'Scroll down to celebrations ↓';
 }
-
-openButton.addEventListener('click', event => {
-  event.stopPropagation();
-  advanceInvitation();
-});
 
 opening.addEventListener('click', event => {
   if (event.target.closest('button, .music')) return;
