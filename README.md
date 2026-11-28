@@ -1,30 +1,15 @@
-# Akshul & Naveeta — Wedding Website Starter
+# Dr. Manaswi & Dr. Love wedding website
+Static HTML/CSS/JS wedding invitation with an animated unrolling scroll, individual animated programme sections, repeated Ganesh invocation and music controls.
 
-A mobile-first, single-page wedding invitation with:
-- an animated invitation cover / tap-to-open experience
-- background music (starts after the visitor taps, because browsers block autoplay with sound)
-- wedding-event timeline, venue and RSVP link
-- GitHub Pages-ready static files
+## Add Madhanya
+Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The website is already configured to load that path. Browsers require a visitor interaction before audio can play; use the Play song button if needed. Do not upload or redistribute copyrighted recordings without permission.
 
-## Preview locally
-Open `index.html` in a browser. For best results, use VS Code Live Server.
+## GitHub + Netlify
+Commit the files to the root of your connected GitHub repository. Netlify should deploy on every commit. For this plain HTML site: build command blank; publish directory `.`.
 
-## Add your song
-1. Add an MP3 file to `assets/`.
-2. Name it `song.mp3` (or update the `src` in `index.html`).
-3. Use a song you have permission to share. GitHub Pages is public, so do not upload copyrighted music unless you have the required rights.
-
-## Publish on GitHub Pages
-1. Create a new **public** GitHub repository, e.g. `our-wedding`.
-2. Upload `index.html`, `style.css`, `script.js`, `README.md`, and the `assets` folder.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Choose branch **main** and folder **/(root)**, then Save.
-6. After GitHub finishes deploying, the public URL will be:
-   `https://YOUR-USERNAME.github.io/our-wedding/`
-
-## Edit the invitation
-All current copy is starter content based on the supplied invitation photos. Replace names, dates, times, venue, map URL and RSVP details in `index.html`. Some printed times in the photo appear as AM but may have been intended as PM; verify them before sharing.
-
-## Next design pass
-The Instagram reel URL could not be loaded by the browser, so this starter uses a royal ivory, maroon and antique-gold invitation direction inspired by the printed card. Share a screen recording or a few screenshots of the reel to match its exact transitions, layout and visual effects.
+## Details to confirm
+- Dr. Love's family line is shown as `(Grandson of … · S/o …)` because those names were not provided.
+- Mehendi venue and wedding venue are marked as to be shared/confirmed.
+- Confirm the residence address formatting `4/90 SIS, Mansarovar`.
+- Confirm exact wording/spelling of the kids' request.
+- Instagram did not allow the reference post to load here, so the scroll animation and event-specific motifs are an initial interpretation. A screen recording or screenshots will let me match it more closely.
