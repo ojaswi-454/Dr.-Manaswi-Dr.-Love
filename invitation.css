@@ -15,19 +15,21 @@ body{background:#fff8ec;color:#4b1424}
 .music{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:10;border:1px solid #c5a15d;border-radius:30px;background:#4b1424ef;color:#f7e8ca;padding:10px 15px;cursor:pointer}
 .invitation-copy{position:absolute;z-index:5;top:5%;left:50%;width:57%;max-width:380px;height:53%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:#68432f;text-shadow:0 1px 2px #fff9ed;font-family:'Cormorant Garamond',serif}
 .invitation-copy p,.invitation-copy h1{margin:0}
-.invitation-copy .ganesh{color:#8f4b2f;font-family:'Noto Serif Devanagari',serif;font-size:clamp(11px,3vw,17px);font-weight:600;line-height:1.15}
-.invitation-copy .dev{margin-top:.25em;color:#70402b;font-family:'Noto Serif Devanagari',serif;font-size:clamp(7px,2vw,12px);line-height:1.35}
-.invitation-copy .eyebrow{margin:.35em 0 .1em;color:#99602e;font:600 clamp(6px,1.55vw,9px) Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.invitation-copy .family{color:#613922;font-size:clamp(8px,2.1vw,13px);font-weight:600;line-height:1.15}
-.invitation-copy .copy{max-width:100%;margin:.3em 0;color:#603921;font-size:clamp(7px,1.9vw,12px);line-height:1.2}
-.invitation-copy h1{color:#8b432f;font-family:'Cormorant Garamond',serif;font-size:clamp(20px,5.4vw,34px);font-weight:500;line-height:.9}
-.invitation-copy .small{color:#70442c;font-size:clamp(7px,1.8vw,11px);font-style:italic;line-height:1.15}
-.invitation-copy .weds{margin:.12em 0;color:#a65d43;font:italic clamp(14px,3.8vw,23px) 'Great Vibes',cursive}
-.invitation-copy .date{margin-top:.35em!important;color:#7b4328;font-size:clamp(10px,2.6vw,16px);font-weight:600;line-height:1.05}
+.ganesh-idol{position:relative;display:block;flex:0 0 42px;width:42px;height:42px;margin-bottom:3px;overflow:hidden;border:1px solid #d5b16b;border-radius:50%;background:#690f23;box-shadow:0 1px 5px #64402255}
+.ganesh-idol img{position:absolute;top:0;left:50%;width:114px;max-width:none;height:auto;transform:translateX(-50%)}
+.invitation-copy .ganesh{color:#8f4b2f;font-family:'Noto Serif Devanagari',serif;font-size:clamp(10px,2.2cqw,14px);font-weight:600;line-height:1.15}
+.invitation-copy .dev{margin-top:.25em;color:#70402b;font-family:'Noto Serif Devanagari',serif;font-size:clamp(7px,1.4cqw,10px);line-height:1.35}
+.invitation-copy .eyebrow{margin:.3em 0 .1em;color:#99602e;font:600 clamp(6px,1.2cqw,8px) Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.invitation-copy .family{color:#613922;font-size:clamp(8px,1.8cqw,12px);font-weight:600;line-height:1.15}
+.invitation-copy .copy{max-width:100%;margin:.25em 0;color:#603921;font-size:clamp(7px,1.5cqw,10px);line-height:1.2}
+.invitation-copy h1{color:#8b432f;font-family:'Cormorant Garamond',serif;font-size:clamp(18px,4cqw,27px);font-weight:500;line-height:.9}
+.invitation-copy .small{color:#70442c;font-size:clamp(7px,1.5cqw,10px);font-style:italic;line-height:1.15}
+.invitation-copy .weds{margin:.1em 0;color:#a65d43;font:italic clamp(12px,2.8cqw,19px) 'Great Vibes',cursive}
+.invitation-copy .date{margin-top:.25em!important;color:#7b4328;font-size:clamp(10px,2cqw,14px);font-weight:600;line-height:1.05}
 .scroll-cue{position:absolute;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#68432f;text-decoration:none;text-shadow:0 1px 4px #fff;font:600 9px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
 .scroll-cue span{font-size:20px;line-height:1}
 .stage.media-fallback{background:#fff4df url('assets/Ornate Indian Wedding Arch Backdrop.png') center/cover no-repeat}
 #programme{background:#fff;color:#4b1424}
 @media(min-aspect-ratio:3/4){.stage{max-width:calc(100dvh * 9 / 16)}}
-@media(max-height:650px){.invitation-copy{top:3%;height:57%}.invitation-copy .dev{font-size:clamp(6px,1.7vw,10px)}.invitation-copy .eyebrow{margin:.2em 0}}
+@media(max-height:650px){.invitation-copy{top:3%;height:57%}.ganesh-idol{flex-basis:32px;width:32px;height:32px}.invitation-copy .dev{font-size:clamp(6px,1.25cqw,8px)}.invitation-copy .eyebrow{margin:.2em 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage video,.stage #doors,.stage #namaste{transition:none}}
