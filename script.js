@@ -9,6 +9,7 @@ const programme = document.getElementById('programme');
 const song = document.getElementById('song');
 const music = document.getElementById('music');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+song.muted = true;
 document.querySelectorAll('video').forEach(video => {
   const markReady = () => video.classList.add('is-ready');
   if (video.readyState >= 2) markReady();
@@ -19,7 +20,7 @@ let playRequest = null;
 let userPaused = false;
 
 function updateMusicButton() {
-  const label = playing ? 'Pause song' : 'Play song';
+  const label = song.muted ? 'Enable sound' : playing ? 'Pause song' : 'Play song';
   music.setAttribute('aria-label', label);
   music.innerHTML = `♫ <span>${label}</span>`;
 }
@@ -66,6 +67,23 @@ function openDoors() {
   doors.play().catch(revealInvitation);
 }
 
+function enableSongAudio() {
+  song.muted = false;
+  song.defaultMuted = false;
+  song.removeAttribute('muted');
+  document.removeEventListener('pointerdown', enableSongAudioFromGesture);
+  document.removeEventListener('keydown', enableSongAudioFromGesture);
+  userPaused = false;
+  if (song.paused) void playSong();
+  updateMusicButton();
+}
+
+function enableSongAudioFromGesture(event) {
+  const target = event.target;
+  if (target instanceof Element && target.closest('#music')) return;
+  enableSongAudio();
+}
+
 enter.addEventListener('click', openDoors);
 doors.addEventListener('ended', revealInvitation);
 doors.addEventListener('error', () => {
@@ -73,7 +91,9 @@ doors.addEventListener('error', () => {
 });
 
 music.addEventListener('click', () => {
-  if (playing) {
+  if (song.muted) {
+    enableSongAudio();
+  } else if (playing) {
     userPaused = true;
     song.pause();
   } else {
@@ -97,9 +117,9 @@ song.addEventListener('pause', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) song.pause();
 });
-document.addEventListener('pointerdown', () => {
-  if (song.paused) playSong();
-}, { once: true, passive: true });
+document.addEventListener('pointerdown', enableSongAudioFromGesture, { passive: true });
+document.addEventListener('keydown', enableSongAudioFromGesture);
 
 if (!reducedMotion.matches) dance.play().catch(() => {});
+updateMusicButton();
 playSong();

@@ -20,7 +20,7 @@ Video sections share a warm-ivory fallback while frames load; event cards are tr
 
 ## Add Madhanya
 
-Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page requests audible playback as soon as it opens, but browsers can block sound until a user gesture and a website cannot override that policy. Opening the invitation retries playback as the door sequence starts; the Play song control remains available as a fallback. Do not upload or redistribute copyrighted recordings without permission.
+Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page attempts muted playback as soon as it opens, then unmutes on the visitor's first interaction. Browsers may block even muted autoplay, and a website cannot override that policy; if playback is blocked, the first interaction starts the song. The music control remains available to pause, resume, or enable sound. Do not upload or redistribute copyrighted recordings without permission.
 
 ## GitHub + Netlify
 
