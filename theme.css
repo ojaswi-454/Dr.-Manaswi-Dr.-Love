@@ -149,3 +149,42 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .rsvp .names{color:#5a2930}
 .rsvp .names em{color:#b47a37}
 .rsvp .rule{color:#b47a37}
+
+/* Animated double-door welcome, then reveal the watercolor invitation. */
+.opening:not(.unrolled){height:100svh;min-height:100svh;overflow:hidden;background:#3a0e1c;perspective:1600px}
+.door-gate{position:absolute;inset:0;z-index:4;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#6c263b 0,#451321 56%,#280913 100%);isolation:isolate}
+.door-gate:before{content:"";position:absolute;inset:12px;border:1px solid #d3ae66;box-shadow:inset 0 0 0 5px #4a1724,inset 0 0 0 6px #bb9655;pointer-events:none;z-index:6}
+.door-panel{position:absolute;top:0;bottom:0;width:50.2%;z-index:2;overflow:hidden;border:2px solid #d0aa62;box-shadow:inset 0 0 0 8px #4b1725,inset 0 0 0 10px #c39a56,0 0 30px #17040b88;background-color:#5b192d;background-image:radial-gradient(ellipse at 50% 22%,#8a3e4d 0 2px,transparent 3px),radial-gradient(ellipse at 50% 78%,#8a3e4d 0 2px,transparent 3px),repeating-linear-gradient(90deg,#4c1425 0 9%,#602033 9.3% 10%,#471321 10.3% 19.7%,#7b3544 20% 20.5%,#4c1425 21% 30%);background-size:76px 92px,76px 92px,100% 100%;transition:transform 1.65s cubic-bezier(.62,.02,.25,1),filter 1.5s}
+.door-panel-left{left:0;transform-origin:left center;border-radius:0 6px 6px 0}
+.door-panel-right{right:0;transform-origin:right center;border-radius:6px 0 0 6px}
+.door-panel:before{content:"";position:absolute;inset:26px 22px;border:1px solid #d6b368;border-radius:46% 46% 8px 8px;box-shadow:inset 0 0 0 6px #4d1424,inset 0 0 0 7px #a77c40,0 0 0 1px #2c0913}
+.door-panel:after{content:"";position:absolute;left:50%;top:50%;width:min(21vw,150px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #d5b36e;border-radius:50%;background:radial-gradient(circle,#6c2a3b 0 42%,#d3ae66 43% 44%,#59182b 45% 70%,#c49b56 71% 72%,transparent 73%);box-shadow:0 0 30px #26071188}
+.door-medallion{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);color:#e7c77e;font-size:clamp(30px,6vw,58px);text-shadow:0 2px 10px #260711}
+.gate-flourish{position:absolute;z-index:5;top:22px;left:0;right:0;text-align:center;color:#e3c57e;font-size:clamp(19px,4vw,31px);letter-spacing:4px;text-shadow:0 2px 8px #19060c}
+.gate-copy{position:absolute;z-index:5;top:clamp(72px,11svh,112px);left:18px;right:18px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .35s,transform .5s}
+.gate-copy .ganesh{color:#f0d18a;font-size:clamp(18px,4.7vw,25px);text-shadow:0 2px 6px #250a14;margin:0 0 8px}
+.gate-copy .eyebrow{color:#f1d59b;font-size:clamp(9px,2.3vw,12px);letter-spacing:3px;margin:4px 0 18px}
+#enterCelebration{max-width:min(420px,90vw);border:1px solid #f0d18a;border-radius:999px;padding:13px 22px;background:linear-gradient(145deg,#f6dfaa,#c89d53);color:#461522;box-shadow:0 7px 24px #1c071055,inset 0 1px #fff0c8;font:600 clamp(11px,2.8vw,14px) Inter,sans-serif;letter-spacing:.15px;cursor:pointer;animation:welcome-pulse 2.4s ease-in-out infinite}
+#enterCelebration span{padding-left:5px;color:#8b4c35}
+#enterCelebration:focus-visible{outline:3px solid #fff1ca;outline-offset:4px}
+#enterCelebration:disabled{cursor:default}
+.dancers{position:absolute;z-index:4;left:50%;bottom:clamp(32px,8svh,82px);width:min(440px,96vw);height:auto;overflow:visible;transform:translateX(-50%);filter:drop-shadow(0 8px 9px #1d0610aa);transition:opacity .55s,transform .7s}
+.figure{fill:#260e1a;stroke:#f0d08a;stroke-width:2}
+.limb{fill:none;stroke:#260e1a;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.dancer{transform-box:fill-box;transform-origin:center bottom;animation:dancer-sway 1.15s ease-in-out infinite alternate}
+.dancer-two{animation-delay:-.58s;animation-duration:1.35s}
+.dancer-one .limb{animation:arms-wave 1.1s ease-in-out infinite alternate;transform-origin:105px 100px}
+.dancer-two .limb{animation:arms-wave 1.25s ease-in-out infinite alternate-reverse;transform-origin:294px 95px}
+.opening.doors-opening:not(.unrolled) .door-panel-left{transform:rotateY(-104deg);filter:brightness(.75)}
+.opening.doors-opening:not(.unrolled) .door-panel-right{transform:rotateY(104deg);filter:brightness(.75)}
+.opening.doors-opening .gate-copy{opacity:0;transform:translateY(-12px);pointer-events:none}
+.opening.doors-opening .dancers{opacity:0;transform:translate(-50%,18px) scale(.92)}
+.opening.doors-opening:not(.unrolled) .couple-hero{display:grid;position:absolute;inset:0;z-index:1;opacity:1;animation:watercolor-arrive .85s ease-out both}
+.opening.unrolled .door-gate{display:none}
+.opening.unrolled .couple-hero{position:relative}
+@keyframes dancer-sway{from{transform:rotate(-5deg) translateY(2px)}to{transform:rotate(5deg) translateY(-5px)}}
+@keyframes arms-wave{from{rotate:-8deg}to{rotate:10deg}}
+@keyframes welcome-pulse{0%,100%{box-shadow:0 7px 24px #1c071055,inset 0 1px #fff0c8}50%{box-shadow:0 8px 32px #f5d99355,inset 0 1px #fff0c8}}
+@keyframes watercolor-arrive{from{opacity:0;filter:blur(8px);transform:scale(1.035)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+@media(max-height:650px){.gate-copy{top:65px}.dancers{width:min(300px,68vw);bottom:12px}.gate-copy .eyebrow{margin-bottom:9px}#enterCelebration{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.door-panel,.gate-copy,.dancers,.opening.doors-opening:not(.unrolled) .couple-hero{transition:none;animation:none}.dancer,.dancer-one .limb,.dancer-two .limb,#enterCelebration{animation:none}}

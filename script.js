@@ -1,5 +1,6 @@
 const opening = document.getElementById('opening');
 const programme = document.getElementById('programme');
+const enterCelebration = document.getElementById('enterCelebration');
 const song = document.getElementById('song');
 const music = document.getElementById('music');
 let playing = false;
@@ -32,15 +33,16 @@ async function playSong() {
 }
 
 function advanceInvitation() {
-  if (opening.classList.contains('unrolled')) return;
-  opening.classList.add('unrolled');
-  programme.classList.remove('hidden');
+  if (opening.classList.contains('doors-opening') || opening.classList.contains('unrolled')) return;
+  opening.classList.add('doors-opening');
+  enterCelebration.disabled = true;
+  window.setTimeout(() => {
+    opening.classList.add('unrolled');
+    programme.classList.remove('hidden');
+  }, 1750);
 }
 
-opening.addEventListener('click', event => {
-  if (event.target.closest('button, .music')) return;
-  advanceInvitation();
-});
+enterCelebration.addEventListener('click', advanceInvitation);
 
 music.addEventListener('click', async () => {
   if (playing) {
