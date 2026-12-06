@@ -1,71 +1,85 @@
-const opening = document.getElementById('opening');
+const stage = document.querySelector('.stage');
+const dance = document.getElementById('dance');
+const doors = document.getElementById('doors');
+const namaste = document.getElementById('namaste');
+const enter = document.getElementById('enter');
+const invitation = document.getElementById('invitation');
+const inviteCopy = document.getElementById('invite-copy');
 const programme = document.getElementById('programme');
-const enterCelebration = document.getElementById('enterCelebration');
 const song = document.getElementById('song');
 const music = document.getElementById('music');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let playing = false;
 
-if ('mediaSession' in navigator && 'MediaMetadata' in window) {
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: 'Madhanya',
-    artist: 'Dr. Manaswi & Dr. Love',
-    album: 'Wedding Invitation',
-    artwork: [{
-      src: new URL('assets/og-couple.jpg', document.baseURI).href,
-      sizes: '1169x1150',
-      type: 'image/jpeg'
-    }]
-  });
-}
-
 function updateMusicButton() {
-  music.innerHTML = playing ? '♫ <span>Pause song</span>' : '♫ <span>Play song</span>';
+  const label = playing ? 'Pause song' : 'Play song';
+  music.setAttribute('aria-label', label);
+  music.innerHTML = `♫ <span>${label}</span>`;
 }
 
 async function playSong() {
   try {
     await song.play();
     playing = true;
-  } catch (error) {
+  } catch {
     playing = false;
   }
   updateMusicButton();
 }
 
-function advanceInvitation() {
-  if (opening.classList.contains('doors-opening') || opening.classList.contains('unrolled')) return;
-  opening.classList.add('doors-opening');
-  enterCelebration.disabled = true;
-  window.setTimeout(() => {
-    opening.classList.add('unrolled');
-    programme.classList.remove('hidden');
-  }, 1750);
+function revealInvitation() {
+  if (stage.classList.contains('is-open')) return;
+  stage.classList.remove('is-opening');
+  stage.classList.add('is-open');
+  dance.pause();
+  doors.pause();
+  enter.hidden = true;
+  inviteCopy.hidden = false;
+  invitation.hidden = false;
+  programme.hidden = false;
+  namaste.play().catch(() => stage.classList.add('media-fallback'));
 }
 
-enterCelebration.addEventListener('click', advanceInvitation);
-
-music.addEventListener('click', async () => {
-  if (playing) {
-    song.pause();
+function openDoors() {
+  if (stage.classList.contains('is-opening') || stage.classList.contains('is-open')) return;
+  if (reducedMotion.matches) {
+    revealInvitation();
     return;
   }
-  await playSong();
-});
-
-song.addEventListener('play', () => { playing = true; updateMusicButton(); });
-song.addEventListener('pause', () => { playing = false; updateMusicButton(); });
-
-function pauseWhenPageLeavesView() {
-  if (document.hidden || document.visibilityState === 'hidden') song.pause();
+  stage.classList.add('is-opening');
+  enter.disabled = true;
+  dance.pause();
+  doors.play().catch(revealInvitation);
 }
 
-document.addEventListener('visibilitychange', pauseWhenPageLeavesView);
-window.addEventListener('pagehide', pauseWhenPageLeavesView);
-
-// Try audible autoplay immediately; some browsers require the visitor's first tap.
-playSong();
-['pointerdown', 'keydown', 'touchstart'].forEach(type => {
-  document.addEventListener(type, () => {
-    if (song.paused) playSong();
-  }, { once: true, passive: true });
+enter.addEventListener('click', openDoors);
+doors.addEventListener('ended', revealInvitation);
+doors.addEventListener('error', () => {
+  if (stage.classList.contains('is-opening')) revealInvitation();
 });
+
+music.addEventListener('click', () => {
+  if (playing) {
+    song.pause();
+  } else {
+    playSong();
+  }
+});
+
+song.addEventListener('play', () => {
+  playing = true;
+  updateMusicButton();
+});
+song.addEventListener('pause', () => {
+  playing = false;
+  updateMusicButton();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) song.pause();
+});
+document.addEventListener('pointerdown', () => {
+  if (song.paused) playSong();
+}, { once: true, passive: true });
+
+if (!reducedMotion.matches) dance.play().catch(() => {});
+playSong();

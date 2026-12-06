@@ -1,57 +1,52 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4b1424"><title>Dr. Manaswi & Dr. Love | Wedding Invitation</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b1424">
+<title>Dr. Manaswi &amp; Dr. Love | Wedding Invitation</title>
 <meta property="og:title" content="Dr. Manaswi &amp; Dr. Love">
 <meta property="og:description" content="Wedding invitation for Dr. Manaswi and Dr. Love">
-<meta property="og:image" content="https://ojaswi-454.github.io/Dr.-Manaswi-Dr.-Love/assets/og-couple.jpg">
-<meta property="og:image:width" content="1169">
-<meta property="og:image:height" content="1150">
-<meta property="og:image:alt" content="Dr. Manaswi and Dr. Love together">
-<meta name="twitter:title" content="Dr. Manaswi &amp; Dr. Love">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ojaswi-454.github.io/Dr.-Manaswi-Dr.-Love/assets/og-couple.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"></head><body>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="invitation.css">
+</head>
+<body>
 <audio id="song" src="assets/madhanya.mp3" loop preload="auto" autoplay playsinline></audio>
-<button class="music" id="music">♫ <span>Play song</span></button>
+<button class="music" id="music" type="button" aria-label="Play song">♫ <span>Play song</span></button>
 <main>
-<section class="opening" id="opening" aria-label="Wedding invitation entrance">
-<div class="door-gate" id="doorGate">
-<div class="door-panel door-panel-left" aria-hidden="true"><span class="door-medallion">❀</span></div>
-<div class="door-panel door-panel-right" aria-hidden="true"><span class="door-medallion">❀</span></div>
-<div class="gate-flourish" aria-hidden="true">✦　❀　✦</div>
-<svg class="dancers" viewBox="0 0 420 330" role="img" aria-label="Two women dancing">
-<g class="dancer dancer-one"><circle class="figure" cx="105" cy="61" r="19"/><path class="figure" d="M91 82 Q105 73 119 84 L129 151 Q105 171 81 151Z M83 145 Q105 160 129 145 Q142 206 176 276 Q106 305 39 276 Q72 207 83 145Z"/><path class="limb" d="M91 91 Q64 109 46 81 L31 48 M119 92 Q145 108 153 75 L171 54 M94 153 L82 217 M118 153 L128 217"/></g>
-<g class="dancer dancer-two"><circle class="figure" cx="294" cy="57" r="19"/><path class="figure" d="M280 79 Q294 70 308 81 L318 147 Q294 167 270 147Z M272 141 Q294 156 318 141 Q331 203 365 272 Q294 303 223 272 Q260 202 272 141Z"/><path class="limb" d="M280 88 Q255 100 245 72 L229 44 M308 88 Q332 105 345 76 L361 49 M282 150 L270 214 M306 150 L317 214"/></g>
-</svg>
-<div class="gate-copy"><p class="ganesh">॥ श्री गणेशाय नमः ॥</p><p class="eyebrow">Dr. Manaswi &amp; Dr. Love</p><button id="enterCelebration" type="button">Click here to dive into wedding celebrations <span>✦</span></button></div>
-</div>
-<div class="couple-hero" id="coupleHero"><div class="swinging-bells" aria-hidden="true"><div class="hanging-bell inner-left"><span class="bell-chain"></span><span class="bell-shape"></span></div><div class="hanging-bell inner-right"><span class="bell-chain"></span><span class="bell-shape"></span></div><div class="hanging-bell outer-left"><span class="bell-chain"></span><span class="bell-shape"></span></div><div class="hanging-bell outer-right"><span class="bell-chain"></span><span class="bell-shape"></span></div></div><div class="hero-copy"><h2>Dr. Manaswi</h2><p class="weds">weds</p><h2>Dr. Love</h2><a class="scroll-cue" href="#event1">Scroll down <span>↓</span></a></div></div>
+<section class="stage" aria-label="Dr. Manaswi and Dr. Love's wedding invitation">
+  <video id="dance" src="assets/wedding-dance.mp4" poster="assets/wedding-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="doors" src="assets/wedding-door-opening.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video id="namaste" src="assets/Wedding-Namaste-Full-Frame.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <button id="enter" type="button"><span class="action">Tap to open invitation</span></button>
+  <div class="invitation-copy" id="invite-copy" hidden>
+    <p class="ganesh">॥ श्री गणेशाय नमः ॥</p>
+    <p class="dev">मङ्गलम् भगवान् विष्णुः, मङ्गलम् गरुडध्वजः।<br>मङ्गलम् पुण्डरीकाक्षः, मङ्गलाय तनो हरिः॥</p>
+    <p class="eyebrow">With the blessings of our elders</p>
+    <p class="family">Late Shri Lal Chand Ji Chandgothia<br>&amp; Late Smt. Shanti Devi Ji</p>
+    <p class="copy">request the pleasure of your company on the auspicious occasion of the wedding ceremony of their granddaughter</p>
+    <h1>Dr. Manaswi</h1>
+    <p class="family small">(D/o Smt. Chitra &amp; Shri Lalit Chandgothia)</p>
+    <p class="weds">weds</p>
+    <h1>Dr. Love</h1>
+    <p class="family small">(Grandson of … · S/o …)</p>
+    <p class="date">27th January 2027</p>
+    <p class="eyebrow">as per programme</p>
+  </div>
+  <a class="scroll-cue" id="invitation" href="#event1" hidden>Scroll down <span aria-hidden="true">↓</span></a>
 </section>
+<div id="programme" hidden>
+<section class="event ganesh-event" id="event1"><div class="event-inner"><div class="blessing"></div><div class="art">🪔 <span>✺</span> 🌼</div><p class="eyebrow">23 January 2027</p><h2>Ganesh Sthapna<br><i>&amp; Chaak</i></h2><p class="copy">Auspicious beginnings, prayers and family traditions as we seek blessings for the celebrations ahead.</p><div class="details"><b>At residence</b><span>4/90 SIS, Mansarovar</span></div></div></section>
 
-<div id="programme" class="hidden">
-<section class="invite-letter section" id="invitation"><div class="invite-letter-inner">
-<p class="ganesh">॥ श्री गणेशाय नमः ॥</p>
-<p class="dev">मङ्गलम् भगवान् विष्णुः, मङ्गलम् गरुडध्वजः।<br>मङ्गलम् पुण्डरीकाक्षः, मङ्गलाय तनो हरिः॥</p>
-<p class="eyebrow">With the blessings of our elders</p>
-<p class="invite-family">Late Shri Lal Chand Ji Chandgothia<br>&amp; Late Smt. Shanti Devi Ji</p>
-<p class="invite-copy">request the pleasure of your company on the auspicious occasion of the wedding ceremony of their granddaughter</p>
-<h2>Dr. Manaswi</h2><p class="invite-small">(D/o Smt. Chitra &amp; Shri Lalit Chandgothia)</p>
-<p class="weds">weds</p><h2>Dr. Love</h2>
-<p class="invite-small">(Grandson of … · S/o …)</p>
-<p class="invite-date">27th January 2027</p><p class="eyebrow">as per programme</p>
-</div></section>
-<section class="event ganesh-event" id="event1"><div class="event-inner"><p class="ganesh-invocation">॥ श्री गणेशाय नमः ॥</p><p class="eyebrow">23rd November</p><h2>Ganesh Sthapna</h2><div class="ganesh-schedule"><div><b>6:00 AM</b><span>Ganesh Sthapna</span></div><div><b>12:00 PM</b><span>Chaak Pujan</span></div></div><div class="ganesh-venue"><b>Venue</b><span>Residence</span></div></div></section>
+<section class="event mehendi-event"><div class="event-inner"><div class="blessing"></div><div class="art">🌿 <span>✿</span> 🌱</div><p class="eyebrow">24 January 2027</p><h2>Mehendi</h2><p class="copy">A day of beautiful patterns, laughter, music and all things green.</p><div class="pill">Dress theme · Green</div><div class="details"><b>3:00 PM onwards</b><span>Venue to be shared</span></div></div></section>
 
-<section class="event mehendi-event"><div class="event-inner"><p class="mehendi-invocation">॥ श्री गणेशाय नमः ॥</p><p class="eyebrow">25th January 2027</p><h2>Mehandi Ceremony</h2><div class="mehendi-details"><b>3:00 PM onwards</b><span>Rudra Vilas</span></div></div></section>
+<section class="event sangeet-event"><div class="event-inner"><div class="blessing"></div><div class="art music-art">♫ <span>✧</span> ♪</div><p class="eyebrow">26 January 2027 · Agrawan, Agra</p><h2>Saga <i>&amp;</i> Sangeet</h2><div class="schedule"><div><b>4:30 PM</b><span>Saga Ceremony</span></div><div><b>7:00 PM onwards</b><span>Sangeet Ceremony</span></div></div><div class="details"><b>Agrawan, Agra</b><span>1st Floor Hall</span></div></div></section>
 
-<section class="event sangeet-event"><div class="event-inner"><p class="sangeet-invocation">॥ श्री गणेशाय नमः ॥</p><p class="eyebrow">Tuesday · 26th January 2027</p><h2>Sagai <i>&amp;</i> Sangeet</h2><div class="sangeet-schedule"><div><b>4:30 PM</b><span>Sagai Ceremony</span></div><div><b>7:00 PM onwards</b><span>Sangeet Ceremony</span></div></div><div class="sangeet-venue"><b>Agravan, Agra</b><span>1st Floor</span></div></div></section>
-
-<section class="event haldi-event"><div class="event-inner"><p class="eyebrow">Wednesday · 27th January 2027</p><h2>Haldi Ceremony</h2><div class="haldi-details"><b>11:00 AM onwards</b><span>Agravan, Agra</span><span>Ground Floor Hall</span></div></div></section>
-
-<section class="event wedding-event"><div class="event-inner"><p class="eyebrow">Wednesday · 27th January 2027</p><h2>Wedding Ceremony</h2><div class="wedding-schedule"><div><b>7:00 PM</b><span>Welcome Baraat</span></div><div><b>8:30 PM</b><span>Wedding Ceremony</span></div></div><div class="wedding-venue"><b>Phere</b><span>Agravan, Agra</span><span>Ground Floor Hall</span></div></div></section>
+<section class="event wedding-event"><div class="event-inner"><div class="blessing"></div><div class="art">✺ <span>💐</span> ✺</div><p class="eyebrow">27 January 2027 · The wedding day</p><h2>Haldi <i>&amp;</i> Wedding</h2><div class="schedule"><div><b>10:00 AM onwards</b><span>Haldi Ceremony</span></div><div><b>7:00 PM</b><span>Wedding Ceremony</span></div></div><p class="copy">Join us for the sacred beginning of a beautiful new chapter.</p><div class="details"><span>Venue details to be confirmed</span></div></div></section>
 
 <section class="rsvp section"><div class="blessing"></div><p class="eyebrow">With love &amp; warm regards</p><h2>RSVP</h2>
 <h3>Chandgothia Family</h3><p>Dr. Chitra · CA Lalit Chandgothia</p><div class="rule">❧ ❦ ❧</div>
@@ -60,5 +55,9 @@
 <h3>Maternal Side</h3><p>Late Shri SomDev Singhal<br>Late Shri Suman Singhal<br>Raj Kumar Singhal</p>
 <div class="rule">❧ ❦ ❧</div><h3>Kids Request</h3><p class="kids">“Meri Maasi ki shaadi mein gall-gall mana”<br><b>— Shaarvil Gupta</b></p>
 <div class="names">Manaswi <em>&amp;</em> Love</div><p class="eyebrow">Forever begins here · 27.01.2027</p></section>
-<footer>Made with love by the Chandgothia Family ✦</footer></div></main>
-<script src="script.js"></script></body></html>
+<footer>Made with love by the Chandgothia Family ✦</footer>
+</div>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
