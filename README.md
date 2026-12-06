@@ -14,11 +14,13 @@ After Haldi, the Baraat and Varmala section uses `assets/Baraat-and-Varmala-Back
 
 The programme index follows the event videos and uses `assets/Wedding-Programme-Board.mp4` to group all events by date from 23 to 28 January 2027. The RSVP section uses `assets/Wedding-RSVP-Board.mp4` behind the family details.
 
-The opening, event, and RSVP sections use vertical scroll snapping so each section settles into a full-screen view.
+The opening, event, and RSVP sections use normal free scrolling without forced snap points.
+
+Video sections share a warm-ivory fallback while frames load; event cards are translucent and layouts fill the screen to avoid side gutters.
 
 ## Add Madhanya
 
-Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page attempts to start the song as soon as it opens. Since some browsers block audible autoplay, opening the invitation retries playback as the door sequence starts; the Play song control remains available as a fallback. Do not upload or redistribute copyrighted recordings without permission.
+Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page requests audible playback as soon as it opens, but browsers can block sound until a user gesture and a website cannot override that policy. Opening the invitation retries playback as the door sequence starts; the Play song control remains available as a fallback. Do not upload or redistribute copyrighted recordings without permission.
 
 ## GitHub + Netlify
 

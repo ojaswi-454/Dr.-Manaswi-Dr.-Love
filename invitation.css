@@ -1,20 +1,24 @@
-html,body{min-height:100%;margin:0}
-body{background:#fff8ec;color:#4b1424}
+:root{--media-fallback:#f4eadb}
+html,body{min-height:100%;margin:0;overflow-x:hidden}
+body{background:var(--media-fallback);color:#4b1424}
 [hidden]{display:none!important}
-.stage{position:relative;width:100%;height:100svh;height:100dvh;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;overflow:hidden;isolation:isolate;background:#35101c;container-type:size}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.stage{position:relative;width:100%;height:100svh;height:100dvh;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;overflow:hidden;isolation:isolate;background:var(--media-fallback);container-type:size}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:var(--media-fallback);opacity:0;transition:opacity .35s ease}
 .stage:not(.is-open)::before{content:"";position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;z-index:5;width:42px;height:42px;transform:translateX(-50%);border:1px solid #d5b16b;border-radius:50%;background:#690f23 url('assets/ganesh-sthapna-background.png') center top/114px auto no-repeat;box-shadow:0 1px 5px #64402255;pointer-events:none}
-#dance{opacity:1}
+#dance.is-ready{opacity:1}
 #doors,#namaste{opacity:0}
 #doors{z-index:2;transition:opacity .2s ease}
 #namaste{z-index:3;transition:opacity .6s ease}
-.stage.is-opening #doors,.stage.is-open #namaste{opacity:1}
+.stage.is-opening #doors.is-ready,.stage.is-open #namaste.is-ready{opacity:1}
 .stage.is-opening #dance,.stage.is-open #dance,.stage.is-open #doors{opacity:0}
 #enter{position:absolute;inset:0;z-index:4;width:100%;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .action{position:absolute;left:50%;bottom:max(2rem,env(safe-area-inset-bottom));transform:translateX(-50%);padding:.8rem 1.3rem;border:1px solid #e5bf88;border-radius:100px;background:#2b160ee8;color:#fff0d0;box-shadow:0 .3rem 2rem #170b09a8;font:600 clamp(.8rem,3.4vw,1rem) Inter,sans-serif;white-space:nowrap}
 #enter:focus-visible .action,#invitation:focus-visible{outline:3px solid white;outline-offset:5px}
 .music{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:10;border:1px solid #c5a15d;border-radius:30px;background:#4b1424ef;color:#f7e8ca;padding:10px 15px;cursor:pointer}
 .stage.is-opening #enter{display:none}
+.venue-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.16em}
+.venue-link:hover{text-decoration-style:solid}
+.venue-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .invitation-copy{position:absolute;z-index:5;top:6%;left:50%;width:76%;max-width:460px;height:auto;max-height:84%;transform:translateX(-50%);padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;text-align:center;color:#68432f;text-shadow:0 1px 2px #fff9ed;font-family:'Cormorant Garamond',serif}
 .invitation-copy p,.invitation-copy h1{margin:0}
 .ganesh-idol{position:relative;display:block;flex:0 0 42px;width:42px;height:42px;margin-bottom:3px;overflow:hidden;border:1px solid #d5b16b;border-radius:50%;background:#690f23;box-shadow:0 1px 5px #64402255}
@@ -30,8 +34,8 @@ body{background:#fff8ec;color:#4b1424}
 .invitation-copy .date{margin-top:.25em!important;color:#7b4328;font-size:clamp(16px,3.5cqw,22px);font-weight:600;line-height:1.05}
 .scroll-cue{position:absolute;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#68432f;text-decoration:none;text-shadow:0 1px 4px #fff;font:600 9px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
 .scroll-cue span{font-size:20px;line-height:1}
-.stage.media-fallback{background:#fff4df url('assets/Ornate Indian Wedding Arch Backdrop.png') center/cover no-repeat}
-#programme{background:#fff;color:#4b1424}
+.stage.media-fallback{background:var(--media-fallback)}
+#programme{background:var(--media-fallback);color:#4b1424}
 @media(min-aspect-ratio:3/4){.stage{max-width:calc(100dvh * 9 / 16)}}
 @media(max-height:650px){.invitation-copy{top:6%;max-height:84%}.ganesh-idol{flex-basis:32px;width:32px;height:32px}.invitation-copy .dev{font-size:clamp(9px,2cqw,12px)}.invitation-copy .eyebrow{margin:.2em 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage video,.stage #doors,.stage #namaste{transition:none}}
@@ -49,7 +53,8 @@ body{background:#fff8ec;color:#4b1424}
 #programme .event-inner::before,#programme .rsvp::before{content:"";display:block;flex:0 0 38px;width:38px;height:38px;margin:0 auto 9px;border:1px solid #d5b16b;border-radius:50%;background:#690f23 url('assets/ganesh-sthapna-background.png') center top/104px auto no-repeat;box-shadow:0 1px 5px #64402255}
 #programme .rsvp{position:relative}
 #programme .rsvp::before{position:absolute;top:20px;left:50%;transform:translateX(-50%)}
-#programme .event-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#programme .event-background,#programme .rsvp-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:var(--media-fallback);opacity:0;transition:opacity .35s ease}
+#programme .event-background.is-ready,#programme .rsvp-background.is-ready{opacity:1}
 .mehendi-event,.vinayak-event{position:relative;display:grid;place-items:start center;width:100%;height:100svh;height:100dvh;min-height:0;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;padding:0;overflow:hidden;container-type:size}
 .mehendi-event{background:#f8eee3;color:#563a32}
 .mehendi-event:before,.vinayak-event:before{display:none}
@@ -89,11 +94,11 @@ body{background:#fff8ec;color:#4b1424}
 #programme .haldi-event .event-inner:before{flex-basis:32px;width:32px;height:32px;margin-bottom:6px;background-size:88px auto}
 .haldi-event .eyebrow{margin:0 0 .2em;color:#77733e;font-size:clamp(10px,2.8cqw,15px);letter-spacing:.08em}
 .haldi-event h2{margin:0;color:#68763d;font-size:clamp(24px,6.6cqw,38px);line-height:1;font-weight:600}
-.haldi-details{gap:4px;margin:.3em auto 0;padding:8px 12px;background:#fff4db;border:1px solid #b29a56;color:#535639;font-size:clamp(12px,3cqw,16px);line-height:1.15}
+.haldi-details{gap:4px;margin:.3em auto 0;padding:8px 12px;background:#fff4dbcc;border:1px solid #b29a56;color:#535639;font-size:clamp(12px,3cqw,16px);line-height:1.15}
 .haldi-details b{color:#68763d;font-size:1.05em}
 .haldi-details span{font-size:.95em}
 @media(min-aspect-ratio:3/4){.haldi-event{max-width:calc(100dvh * 9 / 16)}}
-#programme>.event .event-inner{height:auto;min-height:0;padding:12px;background:#fffffff2;border:1px solid #b68c5488;border-radius:12px;box-shadow:0 6px 24px #25120833;backdrop-filter:blur(3px);color:#513b31;text-shadow:none}
+#programme>.event .event-inner{height:auto;min-height:0;padding:12px;background:rgba(255,255,255,.86);border:1px solid #b68c5488;border-radius:12px;box-shadow:0 6px 24px #25120833;backdrop-filter:blur(3px);color:#513b31;text-shadow:none}
 .vinayak-event .eyebrow{color:#876447}
 .vinayak-event h2{color:#68422f}
 .vinayak-event .copy,.vinayak-event .details{color:#513b31}
@@ -145,8 +150,8 @@ body{background:#fff8ec;color:#4b1424}
   .programme-day li{font-size:10px;line-height:1}
   .programme-day .programme-note{font-size:9px}
 }
-.rsvp.section{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-height:100svh;min-height:100dvh;margin:0 auto;padding:28px 12px;overflow:hidden;background:#d7c2a0}
-.rsvp-background{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.rsvp.section{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-height:100svh;min-height:100dvh;margin:0 auto;padding:28px 12px;overflow:hidden;background:var(--media-fallback)}
+.rsvp-background{z-index:0}
 #programme .rsvp:before{display:none}
 .rsvp-inner{position:relative;z-index:1;width:min(92%,560px);margin:auto;padding:16px 18px;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 2px #fffaf0;text-align:center}
 #programme .rsvp-inner:before{content:"";display:block;width:38px;height:38px;margin:0 auto 8px;border:1px solid #d5b16b;border-radius:50%;background:#690f23 url('assets/ganesh-sthapna-background.png') center top/104px auto no-repeat;box-shadow:0 1px 5px #64402255}
@@ -159,6 +164,5 @@ body{background:#fff8ec;color:#4b1424}
 .rsvp-inner .names em{color:#b47a37}
 .rsvp-inner .eyebrow:last-child{margin:4px 0 0}
 @media(min-aspect-ratio:3/4){.programme-index-event,.rsvp.section{max-width:calc(100dvh * 9 / 16)}}
-html{scroll-snap-type:y mandatory}
-.stage,#programme>.event,#programme>.rsvp{scroll-snap-align:start;scroll-snap-stop:always}
-@media(prefers-reduced-motion:reduce){html{scroll-snap-type:y proximity}}
+html{scroll-behavior:auto}
+#programme>.event,#programme>.rsvp,.stage{max-width:none;background:var(--media-fallback)}

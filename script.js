@@ -9,8 +9,14 @@ const programme = document.getElementById('programme');
 const song = document.getElementById('song');
 const music = document.getElementById('music');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('video').forEach(video => {
+  const markReady = () => video.classList.add('is-ready');
+  if (video.readyState >= 2) markReady();
+  else video.addEventListener('loadeddata', markReady, { once: true });
+});
 let playing = false;
 let playRequest = null;
+let userPaused = false;
 
 function updateMusicButton() {
   const label = playing ? 'Pause song' : 'Play song';
@@ -24,8 +30,9 @@ async function playSong() {
     if (!playRequest) playRequest = song.play();
     await playRequest;
     playing = true;
-  } catch {
+  } catch (error) {
     playing = false;
+    if (error?.name !== 'NotAllowedError') console.error('Unable to play the wedding song.', error);
   } finally {
     playRequest = null;
     updateMusicButton();
@@ -67,11 +74,17 @@ doors.addEventListener('error', () => {
 
 music.addEventListener('click', () => {
   if (playing) {
+    userPaused = true;
     song.pause();
   } else {
+    userPaused = false;
     playSong();
   }
 });
+
+song.addEventListener('canplay', () => {
+  if (song.paused && !userPaused) playSong();
+}, { once: true });
 
 song.addEventListener('play', () => {
   playing = true;
