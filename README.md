@@ -2,6 +2,14 @@
 
 Static HTML/CSS/JS wedding invitation with a dancing welcome video, animated door-opening video, full-frame namaste invitation, event programme and music controls.
 
+The Ganesh Nimantran event uses `assets/Ganesh-Nimantran-Background.mp4`; its date, ceremony and venue text are in the Ganesh event section of `index.html`.
+
+The Mehendi and Vinayak Sthapna sections use `assets/Mehandi-Forward-6.5s.mp4` and `assets/Ganesh-Sthapna-Background.mp4`, respectively. Edit their event text in the corresponding sections of `index.html`.
+
+The Sagai and Sangeet section uses `assets/Sagai-and-Sangeet-Background.mp4` and lists the Lagan and Sangeet schedule.
+
+The opening, event, and RSVP sections use vertical scroll snapping so each section settles into a full-screen view.
+
 ## Add Madhanya
 
 Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page attempts to start the song as soon as it opens. Some browsers block audio autoplay; if that happens, the first tap also tries to start it, and the Play song control remains available. Do not upload or redistribute copyrighted recordings without permission.
