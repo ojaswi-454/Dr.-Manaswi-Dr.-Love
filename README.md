@@ -18,7 +18,7 @@ The opening, event, and RSVP sections use vertical scroll snapping so each secti
 
 ## Add Madhanya
 
-Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page attempts to start the song as soon as it opens. Some browsers block audio autoplay; if that happens, the first tap also tries to start it, and the Play song control remains available. Do not upload or redistribute copyrighted recordings without permission.
+Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page attempts to start the song as soon as it opens. Since some browsers block audible autoplay, opening the invitation retries playback as the door sequence starts; the Play song control remains available as a fallback. Do not upload or redistribute copyrighted recordings without permission.
 
 ## GitHub + Netlify
 

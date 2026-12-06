@@ -10,6 +10,7 @@ const song = document.getElementById('song');
 const music = document.getElementById('music');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let playing = false;
+let playRequest = null;
 
 function updateMusicButton() {
   const label = playing ? 'Pause song' : 'Play song';
@@ -18,13 +19,17 @@ function updateMusicButton() {
 }
 
 async function playSong() {
+  if (playing) return;
   try {
-    await song.play();
+    if (!playRequest) playRequest = song.play();
+    await playRequest;
     playing = true;
   } catch {
     playing = false;
+  } finally {
+    playRequest = null;
+    updateMusicButton();
   }
-  updateMusicButton();
 }
 
 function revealInvitation() {
@@ -42,6 +47,8 @@ function revealInvitation() {
 
 function openDoors() {
   if (stage.classList.contains('is-opening') || stage.classList.contains('is-open')) return;
+  void playSong();
+  enter.hidden = true;
   if (reducedMotion.matches) {
     revealInvitation();
     return;
