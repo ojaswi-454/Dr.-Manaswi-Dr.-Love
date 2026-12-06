@@ -8,6 +8,10 @@ The Mehendi and Vinayak Sthapna sections use `assets/Mehandi-Forward-6.5s.mp4` a
 
 The Sagai and Sangeet section uses `assets/Sagai-and-Sangeet-Background.mp4` and lists the Lagan and Sangeet schedule.
 
+The Haldi section follows Sagai and Sangeet and uses `assets/Haldi-Background.mp4`.
+
+After Haldi, the Baraat and Varmala section uses `assets/Baraat-and-Varmala-Background.mp4` and lists the welcome, reception and dinner details. The Phere and Vidaai sections use `assets/Phere-Background.mp4` and `assets/Vidaai-Background.mp4`; Phere is scheduled at midnight and Vidaai is dated 28 January 2027.
+
 The opening, event, and RSVP sections use vertical scroll snapping so each section settles into a full-screen view.
 
 ## Add Madhanya
@@ -21,7 +25,7 @@ Commit the files to the root of your connected GitHub repository. Netlify should
 ## Details to confirm
 
 - Dr. Love's family line is shown as `(Grandson of … · S/o …)` because those names were not provided.
-- Mehendi venue and wedding venue are marked as to be shared/confirmed.
+- Mehendi, Haldi and wedding venues are marked as to be shared/confirmed.
 - Confirm the residence address formatting `4/90 SIS, Mansarovar`.
 - Confirm exact wording/spelling of the kids' request.
 - The Instagram reference post could not be loaded, so the visual treatment remains an initial interpretation. A screen recording or screenshots would help refine it.

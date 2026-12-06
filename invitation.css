@@ -14,25 +14,25 @@ body{background:#fff8ec;color:#4b1424}
 .action{position:absolute;left:50%;bottom:max(2rem,env(safe-area-inset-bottom));transform:translateX(-50%);padding:.8rem 1.3rem;border:1px solid #e5bf88;border-radius:100px;background:#2b160ee8;color:#fff0d0;box-shadow:0 .3rem 2rem #170b09a8;font:600 clamp(.8rem,3.4vw,1rem) Inter,sans-serif;white-space:nowrap}
 #enter:focus-visible .action,#invitation:focus-visible{outline:3px solid white;outline-offset:5px}
 .music{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:10;border:1px solid #c5a15d;border-radius:30px;background:#4b1424ef;color:#f7e8ca;padding:10px 15px;cursor:pointer}
-.invitation-copy{position:absolute;z-index:5;top:5%;left:50%;width:57%;max-width:380px;height:53%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:#68432f;text-shadow:0 1px 2px #fff9ed;font-family:'Cormorant Garamond',serif}
+.invitation-copy{position:absolute;z-index:5;top:3%;left:50%;width:78%;max-width:460px;height:78%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:#68432f;text-shadow:0 1px 2px #fff9ed;font-family:'Cormorant Garamond',serif}
 .invitation-copy p,.invitation-copy h1{margin:0}
 .ganesh-idol{position:relative;display:block;flex:0 0 42px;width:42px;height:42px;margin-bottom:3px;overflow:hidden;border:1px solid #d5b16b;border-radius:50%;background:#690f23;box-shadow:0 1px 5px #64402255}
 .ganesh-idol img{position:absolute;top:0;left:50%;width:114px;max-width:none;height:auto;transform:translateX(-50%)}
-.invitation-copy .ganesh{color:#8f4b2f;font-family:'Noto Serif Devanagari',serif;font-size:clamp(12px,2.8cqw,16px);font-weight:600;line-height:1.15}
-.invitation-copy .dev{margin-top:.25em;color:#70402b;font-family:'Noto Serif Devanagari',serif;font-size:clamp(8px,1.8cqw,12px);line-height:1.35}
-.invitation-copy .eyebrow{margin:.3em 0 .1em;color:#99602e;font:600 clamp(7px,1.5cqw,10px) Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.invitation-copy .family{color:#613922;font-size:clamp(9px,2.1cqw,14px);font-weight:600;line-height:1.15}
-.invitation-copy .copy{max-width:100%;margin:.25em 0;color:#603921;font-size:clamp(8px,1.8cqw,12px);line-height:1.2}
-.invitation-copy h1{color:#8b432f;font-family:'Cormorant Garamond',serif;font-size:clamp(22px,4.6cqw,32px);font-weight:500;line-height:.9}
-.invitation-copy .small{color:#70442c;font-size:clamp(8px,1.8cqw,12px);font-style:italic;line-height:1.15}
-.invitation-copy .weds{margin:.1em 0;color:#a65d43;font:italic clamp(14px,3.4cqw,22px) 'Great Vibes',cursive}
-.invitation-copy .date{margin-top:.25em!important;color:#7b4328;font-size:clamp(12px,2.5cqw,17px);font-weight:600;line-height:1.05}
+.invitation-copy .ganesh{color:#8f4b2f;font-family:'Noto Serif Devanagari',serif;font-size:clamp(14px,3.2cqw,20px);font-weight:600;line-height:1.15}
+.invitation-copy .dev{margin-top:.25em;color:#70402b;font-family:'Noto Serif Devanagari',serif;font-size:clamp(10px,2.4cqw,15px);line-height:1.35}
+.invitation-copy .eyebrow{margin:.3em 0 .1em;color:#99602e;font:600 clamp(9px,2cqw,12px) Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.invitation-copy .family{color:#613922;font-size:clamp(13px,3cqw,18px);font-weight:600;line-height:1.15}
+.invitation-copy .copy{max-width:100%;margin:.25em 0;color:#603921;font-size:clamp(11px,2.5cqw,15px);line-height:1.2}
+.invitation-copy h1{color:#8b432f;font-family:'Cormorant Garamond',serif;font-size:clamp(30px,7cqw,44px);font-weight:500;line-height:.9}
+.invitation-copy .small{color:#70442c;font-size:clamp(11px,2.5cqw,15px);font-style:italic;line-height:1.15}
+.invitation-copy .weds{margin:.1em 0;color:#a65d43;font:italic clamp(18px,4cqw,26px) 'Great Vibes',cursive}
+.invitation-copy .date{margin-top:.25em!important;color:#7b4328;font-size:clamp(16px,3.5cqw,22px);font-weight:600;line-height:1.05}
 .scroll-cue{position:absolute;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#68432f;text-decoration:none;text-shadow:0 1px 4px #fff;font:600 9px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
 .scroll-cue span{font-size:20px;line-height:1}
 .stage.media-fallback{background:#fff4df url('assets/Ornate Indian Wedding Arch Backdrop.png') center/cover no-repeat}
 #programme{background:#fff;color:#4b1424}
 @media(min-aspect-ratio:3/4){.stage{max-width:calc(100dvh * 9 / 16)}}
-@media(max-height:650px){.invitation-copy{top:3%;height:57%}.ganesh-idol{flex-basis:32px;width:32px;height:32px}.invitation-copy .dev{font-size:clamp(6px,1.25cqw,8px)}.invitation-copy .eyebrow{margin:.2em 0}}
+@media(max-height:650px){.invitation-copy{top:3%;height:78%}.ganesh-idol{flex-basis:32px;width:32px;height:32px}.invitation-copy .dev{font-size:clamp(9px,2cqw,12px)}.invitation-copy .eyebrow{margin:.2em 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage video,.stage #doors,.stage #namaste{transition:none}}
 .ganesh-event{position:relative;display:grid;place-items:start center;width:100%;height:100svh;height:100dvh;min-height:0;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;padding:0;overflow:hidden;background:#d7b384;color:#5a2b1d;container-type:size}
 .ganesh-event:before{display:none}
@@ -82,6 +82,45 @@ body{background:#fff8ec;color:#4b1424}
 .sangeet-event .details{gap:1px;margin:.2em auto 0;color:#5a3b2b;font-size:clamp(12px,2.8cqw,16px);line-height:1.15}
 .sangeet-event .details b{color:#68422f;font-size:1.05em}
 @media(min-aspect-ratio:3/4){.sangeet-event{max-width:calc(100dvh * 9 / 16)}}
+.haldi-event{position:relative;display:grid;place-items:start center;width:100%;height:100svh;height:100dvh;min-height:0;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;padding:0;overflow:hidden;background:#f8e7cf;color:#535639;container-type:size}
+.haldi-event:before{display:none}
+.haldi-event .event-inner{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:74%;max-width:560px;height:auto;min-height:0;margin:0;padding:12px 10px;background:#fff4dbee;border:1px solid #b29a56aa;border-radius:12px;box-shadow:0 6px 24px #55452d33;backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#535639;text-shadow:0 1px 2px #fff8e8}
+#programme .haldi-event .event-inner:before{flex-basis:32px;width:32px;height:32px;margin-bottom:6px;background-size:88px auto}
+.haldi-event .eyebrow{margin:0 0 .2em;color:#77733e;font-size:clamp(10px,2.8cqw,15px);letter-spacing:.08em}
+.haldi-event h2{margin:0;color:#68763d;font-size:clamp(24px,6.6cqw,38px);line-height:1;font-weight:600}
+.haldi-details{gap:4px;margin:.3em auto 0;padding:8px 12px;background:#fff4db;border:1px solid #b29a56;color:#535639;font-size:clamp(12px,3cqw,16px);line-height:1.15}
+.haldi-details b{color:#68763d;font-size:1.05em}
+.haldi-details span{font-size:.95em}
+@media(min-aspect-ratio:3/4){.haldi-event{max-width:calc(100dvh * 9 / 16)}}
+#programme>.event .event-inner{height:auto;min-height:0;padding:12px;background:#fffffff2;border:1px solid #b68c5488;border-radius:12px;box-shadow:0 6px 24px #25120833;backdrop-filter:blur(3px);color:#513b31;text-shadow:none}
+.vinayak-event .eyebrow{color:#876447}
+.vinayak-event h2{color:#68422f}
+.vinayak-event .copy,.vinayak-event .details{color:#513b31}
+.vinayak-event .details b{color:#68422f}
+.wedding-event .event-inner{width:min(86%,560px)}
+.wedding-event .blessing{margin-bottom:8px;color:#876447}
+.wedding-event .blessing:after{font-size:10px;line-height:1.3}
+.wedding-event .art{display:none}
+.wedding-event .eyebrow{margin:4px 0;color:#876447}
+.wedding-event h2{margin:4px 0 8px;color:#68422f;font-size:clamp(28px,8vw,42px);line-height:1}
+.wedding-event .schedule{margin:8px auto}
+.wedding-event .schedule div{border-color:#b68c5466;background:#fff}
+.wedding-event .schedule b,.wedding-event .schedule span{color:#513b31}
+.wedding-event .copy{margin:6px auto;color:#513b31;font-size:15px;line-height:1.3}
+.wedding-event .details{margin:8px auto;color:#513b31;font-size:15px}
+.wedding-event .details b{color:#68422f}
+.wedding-venue{border-color:#b68c5466;background:#fff;color:#513b31}
+.wedding-venue b,.wedding-venue span{color:#513b31}
+.baraat-event,.phere-event,.vidaai-event{position:relative;display:grid;place-items:start center;width:100%;height:100svh;height:100dvh;min-height:0;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;padding:0;overflow:hidden;background:#d7c2a0;color:#513b31;container-type:size}
+.baraat-event:before,.phere-event:before,.vidaai-event:before{display:none}
+.baraat-event .event-inner,.phere-event .event-inner,.vidaai-event .event-inner{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:74%;max-width:560px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.baraat-event .eyebrow,.phere-event .eyebrow,.vidaai-event .eyebrow{margin:0 0 .25em;color:#876447;font-size:clamp(10px,2.8cqw,15px);letter-spacing:.08em}
+.baraat-event h2,.phere-event h2,.vidaai-event h2{margin:0;color:#68422f;font-size:clamp(24px,6.6cqw,38px);line-height:1;font-weight:600}
+.baraat-event h2 i{color:#987147}
+.baraat-event .copy{margin:.35em auto 0;color:#513b31;font-size:clamp(13px,3.2cqw,18px);line-height:1.2}
+.baraat-event .details,.phere-event .details{gap:3px;margin:.4em auto 0;color:#513b31;font-size:clamp(13px,3.2cqw,18px);line-height:1.2}
+.baraat-event .details b,.phere-event .details b{color:#68422f;font-size:1.05em}
+@media(min-aspect-ratio:3/4){.baraat-event,.phere-event,.vidaai-event{max-width:calc(100dvh * 9 / 16)}}
 html{scroll-snap-type:y mandatory}
 .stage,#programme>.event,#programme>.rsvp{scroll-snap-align:start;scroll-snap-stop:always}
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:y proximity}}
