@@ -12,11 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="invitation.css?v=9">
+<link rel="stylesheet" href="invitation.css?v=23">
 </head>
 <body>
 <audio id="song" src="assets/madhanya.mp3" loop preload="auto" autoplay muted playsinline></audio>
-<button class="music" id="music" type="button" aria-label="Play song">♫ <span>Play song</span></button>
+<button class="music" id="music" type="button" aria-label="Play song"><span class="music-icon" aria-hidden="true">♫</span> <span class="music-label">Play song</span></button>
 <main>
 <section class="stage" aria-label="Dr. Manaswi and Dr. Love's wedding invitation">
   <video id="dance" src="assets/wedding-dance.mp4" poster="assets/wedding-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
@@ -31,11 +31,11 @@
     <p class="family">Late Smt. Shanti Devi<br>&amp; Late Shri Lal Chand Ji Chandgothia</p>
     <p class="copy">We request the honour of your presence<br>to bless and celebrate the wedding ceremony<br>of their beloved granddaughter</p>
     <h1>Dr. Manaswi</h1>
-    <p class="family small">(Daughter of Dr. Chitra<br>&amp; CA Lalit Chandgothia)</p>
+    <p class="family small">(D/o Dr. Chitra<br>&amp; CA Lalit Chandgothia)</p>
     <p class="weds">weds</p>
     <h1>Dr. Love</h1>
-    <p class="family small">(Grandson of Late Smt. Revati Devi Ji<br>&amp; Late Shri Chatrapal Ji Gupta)</p>
-    <p class="family small">(Son of Smt. Archana Ji<br>&amp; Shri Premchand Ji Gupta)</p>
+    <p class="family small">(Grand S/o Late Smt. Revati Devi Ji<br>&amp; Late Shri Chatrapal Ji Gupta)</p>
+    <p class="family small">(S/o Smt. Archana Ji<br>&amp; Shri Premchand Ji Gupta)</p>
     <p class="eyebrow">On</p>
     <p class="date">Wednesday, 27th January 2027</p>
     <p class="eyebrow">As per programme</p>
@@ -46,21 +46,33 @@
 <section class="event ganesh-event" id="event1" aria-label="Ganesh Nimantran">
   <video class="event-background" src="assets/Ganesh-Nimantran-Background.mp4?v=2" poster="assets/ganesh-sthapna-background.png" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="event-inner">
-    <p class="eyebrow">23 January 2027</p>
+    <p class="eyebrow">Saturday, 23 January 2027</p>
     <h2>Ganesh Nimantran</h2>
-    <p class="ganesh-subtitle">Ganesh Sthapna &amp; Chaak</p>
-    <p class="copy">Join us for auspicious beginnings, prayers and family traditions as we seek blessings for the celebrations ahead.</p>
-    <div class="details"><b><a class="venue-link" href="https://maps.app.goo.gl/ayyEemgEUfvhyu8h9?g_st=ic" target="_blank" rel="noopener noreferrer">At residence</a></b><span><a class="venue-link" href="https://maps.app.goo.gl/ayyEemgEUfvhyu8h9?g_st=ic" target="_blank" rel="noopener noreferrer">4/90 SIS, Mansarovar</a></span></div>
+    <p class="copy">6:00 AM</p>
+    <div class="details">
+      <b>Moti Dungri Ganesh Ji Temple</b>
+      <a class="venue-link map-link" href="https://maps.app.goo.gl/5M755awt67oPVBoa9?g_st=ic" target="_blank" rel="noopener noreferrer">
+        <svg class="map-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Z" fill="currentColor"/><circle cx="12" cy="9" r="2.4" fill="#fff8ed"/></svg>
+        View locationin Google Maps
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="event mehendi-event" aria-label="Mehendi function">
-  <video class="event-background" src="assets/Mehandi-Forward-6.5s.mp4" poster="assets/mehendi-background.jpeg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+<section class="event mehendi-event" aria-label="Mehandi ki Mehfil">
+  <video class="event-background" src="assets/Mehandi-Forward-6.5s.mp4?v=2" poster="assets/mehendi-background.jpeg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="event-inner">
-    <p class="eyebrow">24 January 2027</p>
-    <h2>Mehendi Ceremony</h2>
-    <div class="details"><b>3:00 PM onwards</b><span><a class="venue-link" href="https://maps.app.goo.gl/GU4LcB7NVz3nK1ia6?g_st=ic" target="_blank" rel="noopener noreferrer">Rudra Vilas</a></span></div>
-    <div class="pill">Dress theme · Green</div>
+    <p class="eyebrow">Sunday, 24 January 2027</p>
+    <h2>Mehandi ki Mehfil</h2>
+    <div class="details">
+      <b>3:00 PM onwards</b>
+      <b>Hotel Rudra Vilas</b>
+      <a class="venue-link map-link" href="https://maps.app.goo.gl/GU4LcB7NVz3nK1ia6?g_st=ic" target="_blank" rel="noopener noreferrer">
+        <svg class="map-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Z" fill="currentColor"/><circle cx="12" cy="9" r="2.4" fill="#eaf2dc"/></svg>
+        View location in Google Maps
+      </a>
+    </div>
+    <div class="pill">Theme · Green</div>
   </div>
 </section>
 
@@ -138,8 +150,8 @@
       <div class="programme-day">
         <h3>24th January 2027</h3>
         <ul>
-          <li class="programme-row"><span class="programme-label">Mehendi Ceremony</span><span class="programme-dots" aria-hidden="true"></span><span class="programme-value">3:00 PM onwards</span></li>
-          <li class="programme-note"><a class="venue-link" href="https://maps.app.goo.gl/GU4LcB7NVz3nK1ia6?g_st=ic" target="_blank" rel="noopener noreferrer">Rudra Vilas</a> · Green dress theme</li>
+          <li class="programme-row"><span class="programme-label">Mehandi ki Mehfil</span><span class="programme-dots" aria-hidden="true"></span><span class="programme-value">3:00 PM onwards</span></li>
+          <li class="programme-note"><a class="venue-link" href="https://maps.app.goo.gl/GU4LcB7NVz3nK1ia6?g_st=ic" target="_blank" rel="noopener noreferrer">Hotel Rudra Vilas</a> · Theme: Green</li>
         </ul>
       </div>
       <div class="programme-day">
@@ -191,6 +203,6 @@
 </section>
 </div>
 </main>
-<script src="script.js?v=6" defer></script>
+<script src="script.js?v=8" defer></script>
 </body>
 </html>

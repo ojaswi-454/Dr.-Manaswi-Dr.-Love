@@ -4,7 +4,7 @@ body{background:var(--media-fallback);color:#4b1424}
 [hidden]{display:none!important}
 .stage{position:relative;width:100%;height:100svh;height:100dvh;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;overflow:hidden;isolation:isolate;background:var(--media-fallback);container-type:size}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:var(--media-fallback);opacity:0;transition:opacity .35s ease}
-.stage:not(.is-open)::before{content:"";position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;z-index:5;width:42px;height:42px;transform:translateX(-50%);border:1px solid #d5b16b;border-radius:50%;background:#690f23 url('assets/ganesh-sthapna-background.png') center top/114px auto no-repeat;box-shadow:0 1px 5px #64402255;pointer-events:none}
+.stage:not(.is-open)::before{content:"";position:absolute;top:8px;left:50%;z-index:5;width:36px;height:36px;transform:translateX(-50%);border:1px solid #d5b16b;border-radius:50%;background:#690f23 url('assets/ganesh-sthapna-background.png') center top/98px auto no-repeat;box-shadow:0 1px 5px #64402255;pointer-events:none}
 #dance.is-ready{opacity:1}
 #doors,#namaste{opacity:0}
 #doors{z-index:2;transition:opacity .2s ease}
@@ -15,7 +15,9 @@ body{background:var(--media-fallback);color:#4b1424}
 .action{position:absolute;left:50%;bottom:max(2rem,env(safe-area-inset-bottom));transform:translateX(-50%);padding:.8rem 1.3rem;border:1px solid #e5bf88;border-radius:100px;background:#2b160ee8;color:#fff0d0;box-shadow:0 .3rem 2rem #170b09a8;font:600 clamp(.8rem,3.4vw,1rem) Inter,sans-serif;white-space:nowrap}
 #enter:focus-visible .action,#invitation:focus-visible{outline:3px solid white;outline-offset:5px}
 .music{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:10;border:1px solid #c5a15d;border-radius:30px;background:#4b1424ef;color:#f7e8ca;padding:10px 15px;cursor:pointer}
-@media(max-width:400px){.music{display:grid;place-items:center;width:40px;height:40px;padding:8px;font-size:18px}.music span{display:none}}
+.music-icon{position:relative;display:inline-block;line-height:1}
+.music.is-off .music-icon::after{content:"";position:absolute;top:50%;left:-.1em;width:1.35em;height:2px;border-radius:2px;background:currentColor;transform:translateY(-50%) rotate(-45deg)}
+@media(max-width:400px){.music{display:grid;place-items:center;width:40px;height:40px;padding:8px;font-size:18px}.music .music-label{display:none}}
 .stage.is-opening #enter{display:none}
 .venue-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.16em}
 .venue-link:hover{text-decoration-style:solid}
@@ -43,7 +45,7 @@ body{background:var(--media-fallback);color:#4b1424}
 .ganesh-event{position:relative;display:grid;place-items:start center;width:100%;height:100svh;height:100dvh;min-height:0;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;padding:0;overflow:hidden;background:#d7b384;color:#5a2b1d;container-type:size}
 .ganesh-event:before{display:none}
 .ganesh-event .event-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.ganesh-event .event-inner{position:absolute;top:1%;left:50%;transform:translateX(-50%);width:84%;max-width:560px;height:36%;min-height:0;margin:0;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#5a2b1d;text-shadow:0 1px 3px #fff4e8}
+.ganesh-event .event-inner{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:84%;max-width:560px;height:36%;min-height:0;margin:0;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#5a2b1d;text-shadow:0 1px 3px #fff4e8}
 .ganesh-event .eyebrow{margin:0 0 .25em;color:#8c552f;font-size:clamp(10px,2.7cqw,14px);letter-spacing:.1em}
 .ganesh-event h2{margin:0;color:#7a3d25;font-size:clamp(26px,7cqw,42px);line-height:1;font-weight:600}
 .ganesh-subtitle{margin:.15em 0;color:#8c552f;font-size:clamp(15px,4.4cqw,25px);font-style:italic}
@@ -60,7 +62,7 @@ body{background:var(--media-fallback);color:#4b1424}
 .mehendi-event{background:#f8eee3;color:#563a32}
 .mehendi-event:before,.vinayak-event:before{display:none}
 .mehendi-event .event-inner,.vinayak-event .event-inner{position:absolute;top:1%;left:50%;transform:translateX(-50%);width:84%;max-width:560px;height:27%;min-height:0;margin:0;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.mehendi-event .event-inner{color:#563a32;text-shadow:0 1px 3px #fff}
+.mehendi-event .event-inner{top:12%;color:#563a32;text-shadow:0 1px 3px #fff}
 #programme .mehendi-event .event-inner:before{flex-basis:32px;width:32px;height:32px;margin-bottom:6px;background-size:88px auto}
 .mehendi-event .eyebrow{margin:0 0 .2em;color:#8c654d;font-size:clamp(9px,2.4cqw,13px);letter-spacing:.08em}
 .mehendi-event h2{margin:0;color:#6d4136;font-size:clamp(22px,6cqw,38px);line-height:1;font-weight:600}
@@ -100,6 +102,10 @@ body{background:var(--media-fallback);color:#4b1424}
 .haldi-details span{font-size:.95em}
 @media(min-aspect-ratio:3/4){.haldi-event{max-width:calc(100dvh * 9 / 16)}}
 #programme>.event .event-inner{height:auto;min-height:0;padding:12px;background:rgba(255,255,255,.86);border:1px solid #b68c5488;border-radius:12px;box-shadow:0 6px 24px #25120833;backdrop-filter:blur(3px);color:#513b31;text-shadow:none}
+#programme>.ganesh-event .event-inner{background:rgba(255,248,237,.75);border-color:#b68c5455;box-shadow:0 3px 14px #25120822;backdrop-filter:blur(1px)}
+#programme>.mehendi-event .event-inner{background:rgba(234,242,220,.75);border-color:#718b5655;box-shadow:0 3px 14px #25120822;backdrop-filter:blur(1px)}
+.ganesh-event .map-link,.mehendi-event .map-link{display:inline-flex;align-items:center;gap:5px}
+.ganesh-event .map-icon,.mehendi-event .map-icon{width:16px;height:16px;flex:none}
 .vinayak-event .eyebrow{color:#876447}
 .vinayak-event h2{color:#68422f}
 .vinayak-event .copy,.vinayak-event .details{color:#513b31}

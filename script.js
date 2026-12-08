@@ -21,8 +21,9 @@ let userPaused = false;
 
 function updateMusicButton() {
   const label = song.muted ? 'Enable sound' : playing ? 'Pause song' : 'Play song';
+  music.classList.toggle('is-off', song.muted || song.paused);
   music.setAttribute('aria-label', label);
-  music.innerHTML = `♫ <span>${label}</span>`;
+  music.querySelector('.music-label').textContent = label;
 }
 
 async function playSong() {
@@ -110,6 +111,7 @@ song.addEventListener('play', () => {
   playing = true;
   updateMusicButton();
 });
+song.addEventListener('volumechange', updateMusicButton);
 song.addEventListener('pause', () => {
   playing = false;
   updateMusicButton();
