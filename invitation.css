@@ -15,6 +15,7 @@ body{background:var(--media-fallback);color:#4b1424}
 .action{position:absolute;left:50%;bottom:max(2rem,env(safe-area-inset-bottom));transform:translateX(-50%);padding:.8rem 1.3rem;border:1px solid #e5bf88;border-radius:100px;background:#2b160ee8;color:#fff0d0;box-shadow:0 .3rem 2rem #170b09a8;font:600 clamp(.8rem,3.4vw,1rem) Inter,sans-serif;white-space:nowrap}
 #enter:focus-visible .action,#invitation:focus-visible{outline:3px solid white;outline-offset:5px}
 .music{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:10;border:1px solid #c5a15d;border-radius:30px;background:#4b1424ef;color:#f7e8ca;padding:10px 15px;cursor:pointer}
+@media(max-width:400px){.music{display:grid;place-items:center;width:40px;height:40px;padding:8px;font-size:18px}.music span{display:none}}
 .stage.is-opening #enter{display:none}
 .venue-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.16em}
 .venue-link:hover{text-decoration-style:solid}
