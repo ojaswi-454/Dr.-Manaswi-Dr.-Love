@@ -40,7 +40,7 @@ body{background:var(--media-fallback);color:#4b1424}
 .stage.media-fallback{background:var(--media-fallback)}
 #programme{background:var(--media-fallback);color:#4b1424}
 @media(min-aspect-ratio:3/4){.stage{max-width:calc(100dvh * 9 / 16)}}
-@media(max-height:650px){.invitation-copy{top:3%;height:94%;max-height:94%;padding:4px 8px}.ganesh-idol{flex-basis:30px;width:30px;height:30px;margin-bottom:1px}.invitation-copy .ganesh{font-size:clamp(12px,2.8cqw,17px)}.invitation-copy .dev{font-size:clamp(9px,2cqw,12px)}.invitation-copy .eyebrow{margin:.18em 0;font-size:clamp(8px,1.8cqw,10px)}.invitation-copy .family{font-size:clamp(10px,2.4cqw,14px)}.invitation-copy .copy{margin:.18em 0;font-size:clamp(9px,2.1cqw,12px)}.invitation-copy h1{font-size:clamp(24px,6cqw,34px)}.invitation-copy .small{font-size:clamp(9px,2cqw,12px)}.invitation-copy .weds{font-size:clamp(15px,3.5cqw,21px)}.invitation-copy .date{font-size:clamp(13px,3cqw,18px)}}
+@media(max-height:700px){.invitation-copy{top:5%;width:82%;height:64%;max-height:64%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.invitation-copy::-webkit-scrollbar{display:none}.invitation-copy .dev{line-height:1.25}.invitation-copy .eyebrow{margin:.18em 0 .04em}.invitation-copy .family{line-height:1.08}.invitation-copy .copy{line-height:1.1}.invitation-copy h1{line-height:.85}.invitation-copy .small{line-height:1.08}.invitation-copy .weds{margin:.05em 0}.invitation-copy .date{margin-top:0!important;line-height:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage video,.stage #doors,.stage #namaste{transition:none}}
 .ganesh-event{position:relative;display:grid;place-items:start center;width:100%;height:100svh;height:100dvh;min-height:0;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;padding:0;overflow:hidden;background:#d7b384;color:#5a2b1d;container-type:size}
 .ganesh-event:before{display:none}
@@ -49,7 +49,7 @@ body{background:var(--media-fallback);color:#4b1424}
 .ganesh-event .eyebrow{margin:0 0 .25em;color:#8c552f;font-size:clamp(10px,2.7cqw,14px);letter-spacing:.1em}
 .ganesh-event h2{margin:0;color:#7a3d25;font-size:clamp(26px,7cqw,42px);line-height:1;font-weight:600}
 .ganesh-event .ganesh-pranam{margin:0 0 .15em;color:#7a3d25;font-family:'Noto Serif Devanagari',serif;font-size:clamp(13px,3.8cqw,17px);font-weight:600;line-height:1.3}
-.ganesh-event .ganesh-invocation{color:#7a3d25;font-size:clamp(13px,3.8cqw,18px);line-height:1.45;margin:0 0 .3em}
+.ganesh-event .ganesh-invocation{color:#7a3d25;font-size:clamp(13px,3.8cqw,18px);font-weight:400;line-height:1.45;margin:0 0 .3em}
 .ganesh-subtitle{margin:.15em 0;color:#8c552f;font-size:clamp(15px,4.4cqw,25px);font-style:italic}
 .ganesh-event .copy{max-width:100%;margin:.25em 0;color:#5a2b1d;font-size:clamp(11px,3cqw,17px);line-height:1.25}
 .ganesh-event .details{gap:2px;margin:.3em auto 0;color:#5a2b1d;font-size:clamp(12px,3cqw,17px);line-height:1.2}
