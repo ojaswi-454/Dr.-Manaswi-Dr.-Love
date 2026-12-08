@@ -48,6 +48,8 @@ body{background:var(--media-fallback);color:#4b1424}
 .ganesh-event .event-inner{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:84%;max-width:560px;height:36%;min-height:0;margin:0;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#5a2b1d;text-shadow:0 1px 3px #fff4e8}
 .ganesh-event .eyebrow{margin:0 0 .25em;color:#8c552f;font-size:clamp(10px,2.7cqw,14px);letter-spacing:.1em}
 .ganesh-event h2{margin:0;color:#7a3d25;font-size:clamp(26px,7cqw,42px);line-height:1;font-weight:600}
+.ganesh-event .ganesh-pranam{margin:0 0 .15em;color:#7a3d25;font-family:'Noto Serif Devanagari',serif;font-size:clamp(13px,3.8cqw,17px);font-weight:600;line-height:1.3}
+.ganesh-event .ganesh-invocation{color:#7a3d25;font-size:clamp(13px,3.8cqw,18px);line-height:1.45;margin:0 0 .3em}
 .ganesh-subtitle{margin:.15em 0;color:#8c552f;font-size:clamp(15px,4.4cqw,25px);font-style:italic}
 .ganesh-event .copy{max-width:100%;margin:.25em 0;color:#5a2b1d;font-size:clamp(11px,3cqw,17px);line-height:1.25}
 .ganesh-event .details{gap:2px;margin:.3em auto 0;color:#5a2b1d;font-size:clamp(12px,3cqw,17px);line-height:1.2}
