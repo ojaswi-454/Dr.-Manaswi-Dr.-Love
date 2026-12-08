@@ -8,6 +8,17 @@ const inviteCopy = document.getElementById('invite-copy');
 const programme = document.getElementById('programme');
 const song = document.getElementById('song');
 const music = document.getElementById('music');
+if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: 'Dr. Manaswi & Dr. Love',
+    artist: 'Wedding Invitation',
+    artwork: [{
+      src: new URL('assets/wedding-poster.jpg', document.baseURI).href,
+      sizes: '360x640',
+      type: 'image/jpeg'
+    }]
+  });
+}
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 song.muted = true;
 document.querySelectorAll('video').forEach(video => {
