@@ -18,6 +18,8 @@ The opening, event, and RSVP sections use normal free scrolling without forced s
 
 Video sections share a warm-ivory fallback while frames load; event cards are translucent and layouts fill the screen to avoid side gutters.
 
+The invitation and event sections use a phone-first portrait frame, capped at 9:16 on wide screens. Wider screens show a solid warm-ivory background around the centered portrait content.
+
 ## Add Madhanya
 
 Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page attempts muted playback as soon as it opens, then unmutes on the visitor's first interaction. Browsers may block even muted autoplay, and a website cannot override that policy; if playback is blocked, the first interaction starts the song. The music control remains available to pause, resume, or enable sound. Do not upload or redistribute copyrighted recordings without permission.
