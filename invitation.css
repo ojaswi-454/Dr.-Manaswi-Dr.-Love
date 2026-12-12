@@ -107,7 +107,6 @@ body{background:var(--media-fallback);color:#4b1424}
 .haldi-details b{color:#68763d;font-size:1.05em}
 .haldi-row b{font-size:1em}
 .haldi-details span{font-size:1em}
-.haldi-details .haldi-location{font-size:.9em;font-style:italic}
 .haldi-details .haldi-venue{text-align:center}
 @media(min-aspect-ratio:3/4){.haldi-event{max-width:calc(100dvh * 9 / 16)}}
 #programme>.event .event-inner{height:auto;min-height:0;padding:12px;background:rgba(255,255,255,.86);border:1px solid #b68c5488;border-radius:12px;box-shadow:0 6px 24px #25120833;backdrop-filter:blur(3px);color:#513b31;text-shadow:none}
@@ -144,12 +143,13 @@ body{background:var(--media-fallback);color:#4b1424}
 .wedding-venue b,.wedding-venue span{color:#513b31}
 .baraat-event,.phere-event,.vidaai-event{position:relative;display:grid;place-items:start center;width:100%;height:100svh;height:100dvh;min-height:0;max-width:min(100vw,calc(100dvh * 9 / 16));margin:0 auto;padding:0;overflow:hidden;background:#d7c2a0;color:#513b31;container-type:size}
 .baraat-event:before,.phere-event:before,.vidaai-event:before{display:none}
-.baraat-event .event-inner,.phere-event .event-inner,.vidaai-event .event-inner{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:74%;max-width:560px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.baraat-event .event-inner,.phere-event .event-inner,.vidaai-event .event-inner{position:absolute;top:7.5%;left:50%;transform:translateX(-50%);width:74%;max-width:560px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .baraat-event .eyebrow,.phere-event .eyebrow,.vidaai-event .eyebrow{margin:0 0 .25em;color:#876447;font-size:clamp(10px,2.8cqw,15px);letter-spacing:.08em}
 .baraat-event h2,.phere-event h2,.vidaai-event h2{margin:0;color:#68422f;font-size:clamp(24px,6.6cqw,38px);line-height:1;font-weight:600}
 .baraat-event h2 i{color:#987147}
 .baraat-event .copy{margin:.35em auto 0;color:#513b31;font-size:clamp(13px,3.2cqw,18px);line-height:1.2}
 .baraat-event .details,.phere-event .details,.vidaai-event .details{gap:3px;margin:.4em auto 0;color:#513b31;font-size:clamp(13px,3.2cqw,18px);line-height:1.2}
+.baraat-event .programme-row{justify-content:space-between;gap:.4em}
 .baraat-event .details b,.phere-event .details b{color:#68422f;font-size:1.05em}
 .vidaai-event .details b{color:#68422f}
 @media(min-aspect-ratio:3/4){.baraat-event,.phere-event,.vidaai-event{max-width:calc(100dvh * 9 / 16)}}
@@ -186,7 +186,7 @@ body{background:var(--media-fallback);color:#4b1424}
 .rsvp-inner p{margin:2px 0;color:#3e2923;font-size:clamp(13px,3.8vw,16px);line-height:1.25}
 .rsvp-inner .rule{margin:3px 0;color:#8f5c2c;letter-spacing:5px}
 .rsvp-inner .names{margin:4px 0 2px;color:#3f1e24;font-size:clamp(30px,8vw,44px);line-height:1}
-.rsvp-inner .names em{color:#b47a37}
+.rsvp-inner .names em{margin-right:.16em;color:#b47a37}
 .rsvp-inner .eyebrow:last-child{margin:4px 0 0;color:#241014;font-weight:700}
 @media(min-aspect-ratio:3/4){.programme-index-event,.rsvp.section{max-width:calc(100dvh * 9 / 16)}}
 html{scroll-behavior:auto}
