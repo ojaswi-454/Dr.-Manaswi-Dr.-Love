@@ -2,7 +2,7 @@
 
 Static HTML/CSS/JS wedding invitation with a dancing welcome video, animated door-opening video, full-frame namaste invitation, event programme and music controls.
 
-The music player's lock-screen artwork uses a transparent cutout of the couple from their photo.
+The music player's lock-screen artwork and link-sharing preview use the supplied couple photo in `assets/couple-share.png`.
 
 The Ganesh Nimantran event uses `assets/Ganesh-Nimantran-Background.mp4`; its date, ceremony and venue text are in the Ganesh event section of `index.html`.
 
@@ -18,7 +18,7 @@ The programme index follows the event videos and uses `assets/Wedding-Programme-
 
 The opening, event, and RSVP sections use normal free scrolling without forced snap points.
 
-Event background videos load as each section approaches the viewport. Lightweight poster images appear while videos load; browsers reporting Data Saver or 2G keep event and namaste backgrounds on posters. The door-opening video is still attempted when the invitation is opened, including on low-bandwidth connections; reduced-motion settings, playback errors, or an eight-second timeout reveal the invitation as a fallback. Each event also has a themed color fallback if its media is unavailable.
+Background videos load as each section approaches the viewport, regardless of the browser's Data Saver or network-type setting. Lightweight poster images appear while videos load, and each event has a themed color fallback if its media is unavailable. The door-opening video is attempted when the invitation is opened; reduced-motion settings, playback errors, or an eight-second timeout reveal the invitation as a fallback.
 
 The invitation and event sections use a phone-first portrait frame, capped at 9:16 on wide screens. Wider screens show a solid warm-ivory background around the centered portrait content.
 
