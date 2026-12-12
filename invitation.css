@@ -68,6 +68,9 @@ body{background:var(--media-fallback);color:#4b1424}
 #programme .mehendi-event .event-inner:before{flex-basis:32px;width:32px;height:32px;margin-bottom:6px;background-size:88px auto}
 .mehendi-event .eyebrow{margin:0 0 .2em;color:#8c654d;font-size:clamp(9px,2.4cqw,13px);letter-spacing:.08em}
 .mehendi-event h2{margin:0;color:#6d4136;font-size:clamp(22px,6cqw,38px);line-height:1;font-weight:600}
+.mehendi-event .schedule{width:100%;margin:.3em auto;display:grid;gap:.2em}
+.mehendi-event .schedule div{display:flex;justify-content:space-between;gap:.4em;padding:0;border:0;background:none;color:#563a32;font-size:clamp(14px,3.4cqw,18px);line-height:1.15}
+.mehendi-event .schedule b{color:#6d4136;font-size:1.05em}
 .mehendi-event .details{gap:2px;margin:.2em auto 0;color:#563a32;font-size:clamp(11px,3cqw,17px);line-height:1.15}
 .mehendi-event .details b{color:#6d4136;font-size:1.05em}
 .mehendi-event .pill{margin-top:.3em;padding:5px 12px;border-color:#718b56;color:#496c43;font-size:clamp(8px,2.2cqw,12px)}
