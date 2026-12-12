@@ -104,6 +104,7 @@ body{background:var(--media-fallback);color:#4b1424}
 .haldi-details b{color:#68763d;font-size:1.05em}
 .haldi-row b{font-size:1em}
 .haldi-details span{font-size:1em}
+.haldi-details .haldi-location{font-size:.9em;font-style:italic}
 .haldi-details .haldi-venue{text-align:center}
 @media(min-aspect-ratio:3/4){.haldi-event{max-width:calc(100dvh * 9 / 16)}}
 #programme>.event .event-inner{height:auto;min-height:0;padding:12px;background:rgba(255,255,255,.86);border:1px solid #b68c5488;border-radius:12px;box-shadow:0 6px 24px #25120833;backdrop-filter:blur(3px);color:#513b31;text-shadow:none}
@@ -178,12 +179,12 @@ body{background:var(--media-fallback);color:#4b1424}
 .rsvp-inner{position:relative;z-index:1;width:min(84%,520px);margin:auto;padding:0 12px;transform:translateY(10vh);background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 2px #fffaf0;text-align:center}
 #programme .rsvp-inner:before{content:"";display:block;width:38px;height:38px;margin:0 auto 8px;border:1px solid #d5b16b;border-radius:50%;background:#690f23 url('assets/ganesh-sthapna-background.png') center top/104px auto no-repeat;box-shadow:0 1px 5px #64402255}
 .rsvp-inner .eyebrow{margin:3px 0 6px;color:#9a6630;font-size:clamp(9px,2.8vw,11px);letter-spacing:1.5px}
-.rsvp-inner h2,.rsvp-inner h3{margin:6px 0 2px;color:#5a2930;font-size:clamp(16px,5vw,22px);font-weight:700;line-height:1.1}
-.rsvp-inner p{margin:2px 0;color:#57352b;font-size:clamp(13px,3.8vw,16px);line-height:1.25}
-.rsvp-inner .rule{margin:3px 0;color:#b47a37;letter-spacing:5px}
-.rsvp-inner .names{margin:4px 0 2px;color:#5a2930;font-size:clamp(30px,8vw,44px);line-height:1}
+.rsvp-inner h2,.rsvp-inner h3{margin:6px 0 2px;color:#3f1e24;font-size:clamp(16px,5vw,22px);font-weight:700;line-height:1.1}
+.rsvp-inner p{margin:2px 0;color:#3e2923;font-size:clamp(13px,3.8vw,16px);line-height:1.25}
+.rsvp-inner .rule{margin:3px 0;color:#8f5c2c;letter-spacing:5px}
+.rsvp-inner .names{margin:4px 0 2px;color:#3f1e24;font-size:clamp(30px,8vw,44px);line-height:1}
 .rsvp-inner .names em{color:#b47a37}
-.rsvp-inner .eyebrow:last-child{margin:4px 0 0}
+.rsvp-inner .eyebrow:last-child{margin:4px 0 0;color:#241014;font-weight:700}
 @media(min-aspect-ratio:3/4){.programme-index-event,.rsvp.section{max-width:calc(100dvh * 9 / 16)}}
 html{scroll-behavior:auto}
 #programme>.event,#programme>.rsvp,.stage{width:100%;max-width:min(100vw,calc(100dvh * 9 / 16));background-color:var(--media-fallback)}
