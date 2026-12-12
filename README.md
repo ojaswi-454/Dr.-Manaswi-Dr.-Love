@@ -2,6 +2,8 @@
 
 Static HTML/CSS/JS wedding invitation with a dancing welcome video, animated door-opening video, full-frame namaste invitation, event programme and music controls.
 
+The music player's lock-screen artwork uses a transparent cutout of the couple from their photo.
+
 The Ganesh Nimantran event uses `assets/Ganesh-Nimantran-Background.mp4`; its date, ceremony and venue text are in the Ganesh event section of `index.html`.
 
 The Mehendi and Vinayak Sthapna sections use `assets/Mehandi-Forward-6.5s.mp4` and `assets/Ganesh-Sthapna-Background.mp4`, respectively. Edit their event text in the corresponding sections of `index.html`.
@@ -16,13 +18,13 @@ The programme index follows the event videos and uses `assets/Wedding-Programme-
 
 The opening, event, and RSVP sections use normal free scrolling without forced snap points.
 
-Video sections share a warm-ivory fallback while frames load; event cards are translucent and layouts fill the screen to avoid side gutters.
+Event background videos load as each section approaches the viewport. Lightweight poster images appear while videos load; browsers reporting Data Saver or 2G keep event and namaste backgrounds on posters. The door-opening video is still attempted when the invitation is opened, including on low-bandwidth connections; reduced-motion settings, playback errors, or an eight-second timeout reveal the invitation as a fallback. Each event also has a themed color fallback if its media is unavailable.
 
 The invitation and event sections use a phone-first portrait frame, capped at 9:16 on wide screens. Wider screens show a solid warm-ivory background around the centered portrait content.
 
 ## Add Madhanya
 
-Put an MP3 file that you own or have permission to use in `assets/` and name it `madhanya.mp3`. The page attempts muted playback as soon as it opens, then unmutes on the visitor's first interaction. Browsers may block even muted autoplay, and a website cannot override that policy; if playback is blocked, the first interaction starts the song. The music control remains available to pause, resume, or enable sound. Do not upload or redistribute copyrighted recordings without permission.
+The invitation uses `assets/madhanya.mp3`, a stereo MP3 encoded at 128 kbps to reduce its download size while remaining compatible across browsers. To replace it, provide an MP3 file that you own or have permission to use with that name. The page attempts muted playback as soon as it opens, then unmutes on the visitor's first interaction. Browsers may block even muted autoplay, and a website cannot override that policy; if playback is blocked, the first interaction starts the song. The music control remains available to pause, resume, or enable sound. Do not upload or redistribute copyrighted recordings without permission.
 
 ## GitHub + Netlify
 

@@ -8,27 +8,74 @@ const inviteCopy = document.getElementById('invite-copy');
 const programme = document.getElementById('programme');
 const song = document.getElementById('song');
 const music = document.getElementById('music');
+const connection = navigator.connection;
+const preferPosters = Boolean(connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType || ''));
 if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
   navigator.mediaSession.metadata = new MediaMetadata({
     title: 'Dr. Manaswi & Dr. Love',
     artist: 'Wedding Invitation',
     artwork: [{
-      src: new URL('assets/wedding-poster.jpg', document.baseURI).href,
-      sizes: '360x640',
-      type: 'image/jpeg'
+      src: new URL('assets/couple-artwork.png', document.baseURI).href,
+      sizes: '640x800',
+      type: 'image/png'
     }]
   });
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 song.muted = true;
-document.querySelectorAll('video').forEach(video => {
+function setVideoPoster(video) {
+  if (video.dataset.poster) video.poster = video.dataset.poster;
+}
+
+function loadVideo(video) {
+  setVideoPoster(video);
+  if (!video.dataset.loaded) {
+    video.src = video.dataset.src;
+    video.dataset.loaded = 'true';
+    video.load();
+  }
+}
+
+document.querySelectorAll('video:not([data-src])').forEach(video => {
   const markReady = () => video.classList.add('is-ready');
   if (video.readyState >= 2) markReady();
   else video.addEventListener('loadeddata', markReady, { once: true });
 });
+
+const backgroundVideos = [...document.querySelectorAll('#programme video[data-src]')];
+if ('IntersectionObserver' in window) {
+  const backgroundObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        setVideoPoster(video);
+        if (!preferPosters) {
+          loadVideo(video);
+          video.play().catch(error => {
+            if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
+          });
+        }
+      } else if (video.dataset.loaded) {
+        video.pause();
+      }
+    });
+  }, { rootMargin: '75% 0px' });
+  backgroundVideos.forEach(video => backgroundObserver.observe(video));
+} else {
+  backgroundVideos.forEach(video => {
+    setVideoPoster(video);
+    if (!preferPosters) {
+      loadVideo(video);
+      video.play().catch(error => {
+        if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
+      });
+    }
+  });
+}
 let playing = false;
 let playRequest = null;
 let userPaused = false;
+let doorFallbackTimer;
 
 function updateMusicButton() {
   const label = song.muted ? 'Enable sound' : playing ? 'Pause song' : 'Play song';
@@ -54,6 +101,7 @@ async function playSong() {
 
 function revealInvitation() {
   if (stage.classList.contains('is-open')) return;
+  window.clearTimeout(doorFallbackTimer);
   stage.classList.remove('is-opening');
   stage.classList.add('is-open');
   dance.pause();
@@ -62,7 +110,11 @@ function revealInvitation() {
   inviteCopy.hidden = false;
   invitation.hidden = false;
   programme.hidden = false;
-  namaste.play().catch(() => stage.classList.add('media-fallback'));
+  setVideoPoster(namaste);
+  if (!preferPosters) {
+    loadVideo(namaste);
+    namaste.play().catch(() => stage.classList.add('media-fallback'));
+  }
 }
 
 function openDoors() {
@@ -76,6 +128,8 @@ function openDoors() {
   stage.classList.add('is-opening');
   enter.disabled = true;
   dance.pause();
+  loadVideo(doors);
+  doorFallbackTimer = window.setTimeout(revealInvitation, 8000);
   doors.play().catch(revealInvitation);
 }
 
