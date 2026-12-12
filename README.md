@@ -6,7 +6,7 @@ The Ganesh Nimantran event uses `assets/Ganesh-Nimantran-Background.mp4`; its da
 
 The Mehendi and Vinayak Sthapna sections use `assets/Mehandi-Forward-6.5s.mp4` and `assets/Ganesh-Sthapna-Background.mp4`, respectively. Edit their event text in the corresponding sections of `index.html`.
 
-The Sagai and Sangeet section uses `assets/Sagai-and-Sangeet-Background.mp4` and lists the Lagan and Sangeet schedule.
+The Sagai and Sangeet section uses `assets/Sagai-and-Sangeet-Background.mp4` and lists Sagai & Lagun at 4:00 PM and Sangeet & Dinner at 6:30 PM.
 
 The Haldi section follows Sagai and Sangeet and uses `assets/Haldi-Background.mp4`.
 
