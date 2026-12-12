@@ -66,6 +66,7 @@ if ('IntersectionObserver' in window) {
     });
   });
 }
+
 let playing = false;
 let playRequest = null;
 let userPaused = false;

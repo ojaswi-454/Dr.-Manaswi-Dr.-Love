@@ -16,7 +16,7 @@ After Haldi, the Baraat and Varmala section uses `assets/Baraat-and-Varmala-Back
 
 The programme index follows the event videos and uses `assets/Wedding-Programme-Board.mp4` to group all events by date from 23 to 28 January 2027. The RSVP section uses `assets/Wedding-RSVP-Board.mp4` behind the family details.
 
-The opening, event, and RSVP sections use normal free scrolling without forced snap points.
+The opening, event, and RSVP pages use native scroll snapping in both directions. With reduced motion enabled, the invitation uses regular scrolling and instant anchor navigation.
 
 Background videos load as each section approaches the viewport, regardless of the browser's Data Saver or network-type setting. Lightweight poster images appear while videos load, and each event has a themed color fallback if its media is unavailable. The door-opening video is attempted when the invitation is opened; reduced-motion settings, playback errors, or an eight-second timeout reveal the invitation as a fallback.
 
