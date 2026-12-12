@@ -12,19 +12,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="invitation.css?v=62">
+<link rel="stylesheet" href="invitation.css?v=71">
 </head>
 <body>
 <audio id="song" src="assets/madhanya.mp3" loop preload="auto" autoplay muted playsinline></audio>
 <button class="music" id="music" type="button" aria-label="Play song"><span class="music-icon" aria-hidden="true">♫</span> <span class="music-label">Play song</span></button>
 <main>
 <section class="stage" aria-label="Dr. Manaswi and Dr. Love's wedding invitation">
-  <video id="dance" src="assets/wedding-dance.mp4" poster="assets/wedding-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
-  <video id="doors" src="assets/wedding-door-opening.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-  <video id="namaste" src="assets/Wedding-Namaste-Full-Frame.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video id="dance" src="assets/wedding-dance.mp4" poster="assets/wedding-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <video id="doors" data-src="assets/wedding-door-opening.mp4" data-poster="assets/wedding-door-opening-poster.jpg" muted playsinline preload="none" aria-hidden="true"></video>
+  <video id="namaste" data-src="assets/Wedding-Namaste-Full-Frame.mp4" data-poster="assets/wedding-namaste-poster.jpg" muted playsinline preload="none" aria-hidden="true"></video>
   <button id="enter" type="button"><span class="action">Tap to open invitation</span></button>
   <div class="invitation-copy" id="invite-copy" hidden>
-    <span class="ganesh-idol" aria-hidden="true"><img src="assets/ganesh-sthapna-background.png" alt=""></span>
+    <span class="ganesh-idol" aria-hidden="true"><img src="assets/ganesh-icon.jpg" alt=""></span>
     <p class="ganesh">॥ श्री गणेशाय नमः ॥</p>
     <p class="dev">विघ्न हरण मंगल करण गणनायक गणराज।<br>प्रथम निमंत्रण आपको सकल सुधारे काज॥</p>
     <p class="eyebrow">With the heavenly blessings of our beloved parents</p>
@@ -44,7 +44,7 @@
 </section>
 <div id="programme" hidden>
 <section class="event ganesh-event" id="event1" aria-label="Ganesh Nimantran">
-  <video class="event-background" src="assets/Ganesh-Nimantran-Background.mp4?v=2" poster="assets/ganesh-sthapna-background.png" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Ganesh-Nimantran-Background.mp4?v=2" data-poster="assets/ganesh-nimantran-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="ganesh-pranam">॥ श्री गणेशाय नमः ॥</p>
     <p class="ganesh-invocation">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
@@ -55,7 +55,7 @@
 </section>
 
 <section class="event mehendi-event" aria-label="Mehandi ki Mehfil">
-  <video class="event-background" src="assets/Mehandi-Forward-6.5s.mp4?v=2" poster="assets/mehendi-background.jpeg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Mehandi-Forward-6.5s.mp4?v=2" data-poster="assets/mehendi-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Sunday, 24 January 2027</p>
     <h2>Mehandi ki Mehfil</h2>
@@ -75,7 +75,7 @@
 </section>
 
 <section class="event vinayak-event" aria-label="Vinayak Sthapna">
-  <video class="event-background" src="assets/Ganesh-Sthapna-Background.mp4" poster="assets/Burgundy Ganesha Wedding Scroll.png" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Ganesh-Sthapna-Background.mp4" data-poster="assets/vinayak-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Monday, 25 January 2027</p>
     <h2>Vinayak Sthapna</h2>
@@ -87,7 +87,7 @@
 </section>
 
 <section class="event sangeet-event" aria-label="Sagai Sang Sangeet">
-  <video class="event-background" src="assets/Sagai-and-Sangeet-Background.mp4" poster="assets/sagai-sangeet-background.jpeg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Sagai-and-Sangeet-Background.mp4" data-poster="assets/sangeet-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Tuesday, 26 January 2027</p>
     <h2>Sagai Sang Sangeet</h2>
@@ -107,7 +107,7 @@
 </section>
 
 <section class="event haldi-event" aria-label="Sunehri Subah">
-  <video class="event-background" src="assets/Haldi-Background.mp4" poster="assets/haldi-background.jpeg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Haldi-Background.mp4" data-poster="assets/haldi-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Wednesday, 27 January 2027</p>
     <h2>Sunehri Subah</h2>
@@ -125,7 +125,7 @@
 </section>
 
 <section class="event baraat-event" aria-label="Baraat, Varmala, reception and dinner">
-  <video class="event-background" src="assets/Baraat-and-Varmala-Background.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Baraat-and-Varmala-Background.mp4" data-poster="assets/baraat-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Wednesday, 27 January 2027</p>
     <h2>Baraat <i>&amp;</i>&nbsp;&nbsp;Varmala</h2>
@@ -143,7 +143,7 @@
 </section>
 
 <section class="event phere-event" aria-label="Panigrahan Sanskar">
-  <video class="event-background" src="assets/Phere-Background.mp4?v=2" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Phere-Background.mp4?v=2" data-poster="assets/phere-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Wednesday, 27 January 2027</p>
     <h2>Panigrahan Sanskar</h2>
@@ -154,7 +154,7 @@
 </section>
 
 <section class="event vidaai-event" aria-label="Vidaai Ceremony">
-  <video class="event-background" src="assets/Vidaai-Background.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Vidaai-Background.mp4" data-poster="assets/vidaai-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Thursday, 28 January 2027</p>
     <h2>Vidaai Ceremony</h2>
@@ -165,7 +165,7 @@
 </section>
 
 <section class="event programme-index-event" aria-label="Wedding programme index">
-  <video class="event-background" src="assets/Wedding-Programme-Board.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="event-background" data-src="assets/Wedding-Programme-Board.mp4" data-poster="assets/programme-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <h2>Wedding Festivities</h2>
     <div class="programme-days">
@@ -216,7 +216,7 @@
 </section>
 
 <section class="rsvp section" aria-label="RSVP and family details">
-  <video class="rsvp-background" src="assets/Wedding-RSVP-Board.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="rsvp-background" data-src="assets/Wedding-RSVP-Board.mp4" data-poster="assets/rsvp-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="rsvp-inner">
   <h2>RSVP</h2>
   <p>Dr. Chitra · CA Lalit Chandgothia<br>8209572601 | 7597921716</p><div class="rule">❧ ❦ ❧</div>
@@ -229,6 +229,6 @@
 </section>
 </div>
 </main>
-<script src="script.js?v=9" defer></script>
+<script src="script.js?v=12" defer></script>
 </body>
 </html>

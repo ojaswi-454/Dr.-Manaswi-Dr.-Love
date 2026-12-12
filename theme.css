@@ -21,7 +21,7 @@ body{background:#3b101e;color:var(--ink)}
 .couple-hero{display:none}
 .opening.unrolled{display:block;min-height:0;padding:0;overflow:visible;background:#35101c}
 .opening.unrolled:before,.opening.unrolled:after{display:none}
-.opening.unrolled .couple-hero{display:grid;min-height:100svh;height:100svh;position:relative;overflow:hidden;place-items:center;text-align:center;background:#f3ded6 url('assets/Watercolour Temple Wedding Invitation Backdrop.png') center center / 100% 100% no-repeat}
+.opening.unrolled .couple-hero{display:grid;min-height:100svh;height:100svh;position:relative;overflow:hidden;place-items:center;text-align:center;background:linear-gradient(145deg,#fff1dc,#d6a989)}
 .swinging-bells{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hanging-bell{position:absolute;top:0;width:9%;transform-origin:50% 0;animation:bell-swing 2.7s ease-in-out infinite}
 .hanging-bell.inner-left{left:13.5%;height:22%}
@@ -60,7 +60,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .opening:not(.unrolled) .cover .eyebrow{margin:0 0 10px;color:#e7bb69}
 .opening:not(.unrolled) .cover h1{font-size:clamp(37px,10vw,57px);line-height:.78;color:#f5e4d3;text-shadow:0 1px 8px #31030a}
 .opening:not(.unrolled) .cover h1 span{margin:7px;font-size:.58em;color:#d7ae62}
-.opening:not(.unrolled) .cover-scroll-art{width:min(450px,92%);height:clamp(68px,20vw,100px);margin:14px auto 0;background:url('assets/Burgundy Ganesha Wedding Scroll.png') center 52% / 100% auto no-repeat;mix-blend-mode:lighten;flex:0 0 auto}
+.opening:not(.unrolled) .cover-scroll-art{width:min(450px,92%);height:clamp(68px,20vw,100px);margin:14px auto 0;background:linear-gradient(180deg,#f1d8aa,#c99c5e 45%,#f2dbac 52%,#ad7a3e);mix-blend-mode:lighten;flex:0 0 auto}
 .opening:not(.unrolled) .cover .cover-date{position:static;margin:clamp(20px,4vh,34px) 0 0;color:#e8ca8a;font-size:clamp(17px,4.4vw,22px);text-shadow:0 1px 5px #3b0712}
 .opening:not(.unrolled) .cover .cover-hint{position:static;margin:14px 0 0;color:#e7bb69;text-shadow:0 1px 5px #3b0712}
 .opening:not(.unrolled) .cover:after{content:none}
@@ -68,7 +68,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 @keyframes bell-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media(min-width:700px){.opening.unrolled .couple-hero{background-size:auto 100%}.swinging-bells{left:50%;right:auto;width:min(56.4svh,100vw);transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.hanging-bell{animation:none}}
-.invite-letter{min-height:max(100svh,1080px);padding:6svh 20px;background:#f8e6c9 url('assets/Ornate Indian Wedding Arch Backdrop.png') center center / 100% 100% no-repeat;display:grid;place-items:center;text-align:center;color:#65361f}
+.invite-letter{min-height:max(100svh,1080px);padding:6svh 20px;background:linear-gradient(145deg,#fff3df,#e4c39f);display:grid;place-items:center;text-align:center;color:#65361f}
 .invite-letter-inner{width:min(560px,100%);padding:18px 20px;text-shadow:0 1px 0 #fff3df88;transform:translateY(-28px)}
 .invite-letter .ganesh{font-size:clamp(18px,4vw,23px);color:#9a4f25;margin:0 0 8px}
 .invite-letter .dev{font-size:clamp(11px,2.8vw,15px);line-height:1.7;color:#70402b;margin:0 auto 12px}
@@ -80,7 +80,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .invite-letter .weds{font-size:clamp(30px,6vw,42px);color:#a65d43;margin:1px 0}
 .invite-date{font-size:clamp(20px,4vw,25px);font-weight:600;color:#7b4328;margin:12px 0 4px}
 @media(min-width:700px){.invite-letter{min-height:max(100svh,1080px);background-size:auto 100%}}
-.ganesh-event{display:block;min-height:max(100svh,900px);padding:0;background:#64051e url('assets/ganesh-sthapna-background.png') center center / 100% 100% no-repeat;color:#fff0c7}
+.ganesh-event{display:block;min-height:max(100svh,900px);padding:0;background:#64051e;color:#fff0c7}
 .ganesh-event:before{display:none}
 .ganesh-event .event-inner{width:min(680px,100%);min-height:100svh;margin:auto;padding:21svh 24px 55px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff0c7;text-shadow:0 2px 8px #4c071c}
 .ganesh-invocation{font-family:'Noto Serif Devanagari',serif;font-size:clamp(19px,4.8vw,25px);font-weight:600;color:#ffe19a;margin:0 0 14px}
@@ -94,7 +94,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .ganesh-venue b{font:600 11px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffd477}
 .ganesh-venue span{font-size:21px}
 @media(min-width:700px){.ganesh-event{background-size:auto 100%}}
-.mehendi-event{min-height:max(90svh,800px);padding:0;background:linear-gradient(#52764b22,#52764b22),url('assets/mehendi-background.jpeg') center center / 100% 100% no-repeat;color:#3b5c40}
+.mehendi-event{min-height:max(90svh,800px);padding:0;background:linear-gradient(145deg,#f8eee3,#dce8ce);color:#3b5c40}
 .mehendi-event:before{display:none}
 .mehendi-event .event-inner{width:min(680px,100%);min-height:90svh;padding:20svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#38583c;text-shadow:0 1px 3px #ffffffaa}
 .mehendi-invocation{font-family:'Noto Serif Devanagari',serif;font-size:clamp(19px,4.8vw,25px);font-weight:600;color:#456a43;margin:0 0 14px}
@@ -104,7 +104,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .mehendi-details b{font:600 18px Inter,sans-serif;color:#3c6643}
 .mehendi-details span{font-size:22px;color:#496e47}
 @media(min-width:700px){.mehendi-event{background-size:auto 100%}}
-.sangeet-event{min-height:100svh;padding:0;background:#10101a url('assets/sagai-sangeet-background.jpeg') center center / 100% 100% no-repeat;color:#fff4df}
+.sangeet-event{min-height:100svh;padding:0;background:radial-gradient(circle,#632b38,#3b111e);color:#fff4df}
 .sangeet-event:before{display:none}
 .sangeet-event .event-inner{width:min(680px,100%);min-height:100svh;padding:17svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff3dc;text-shadow:0 2px 8px #0009}
 .sangeet-invocation{font-family:'Noto Serif Devanagari',serif;font-size:clamp(19px,4.8vw,25px);font-weight:600;color:#ffe19a;margin:0 0 12px}
@@ -119,7 +119,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .sangeet-venue b{font:600 17px Inter,sans-serif;color:#ffe29e}
 .sangeet-venue span{font-size:17px;color:#fff3df}
 @media(min-width:700px){.sangeet-event{background-size:auto 100%}}
-.haldi-event{min-height:100svh;padding:0;background:#f8e7cf url('assets/haldi-background.jpeg') center center / 100% 100% no-repeat;color:#554d37}
+.haldi-event{min-height:100svh;padding:0;background:linear-gradient(145deg,#f8e7cf,#e9cf9d);color:#554d37}
 .haldi-event:before{display:none}
 .haldi-event .event-inner{width:min(680px,100%);min-height:100svh;padding:13svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#4d5037;text-shadow:0 1px 2px #fff8e8}
 .haldi-event .eyebrow{color:#77733e;font-size:11px;letter-spacing:2px;margin:8px 0}
@@ -128,7 +128,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .haldi-details b{font:600 18px Inter,sans-serif;color:#68763d}
 .haldi-details span{font-size:20px;color:#565b3f}
 @media(min-width:700px){.haldi-event{background-size:auto 100%}}
-.wedding-event{min-height:100svh;padding:0;background:#102d4b url('assets/wedding-ceremony-background.jpeg') center center / 100% 100% no-repeat;color:#fff2db}
+.wedding-event{min-height:100svh;padding:0;background:linear-gradient(145deg,#102d4b,#284b67);color:#fff2db}
 .wedding-event:before{display:none}
 .wedding-event .event-inner{width:min(700px,100%);min-height:100svh;padding:18svh 24px 35px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff2db;text-shadow:0 2px 8px #07172dcc}
 .wedding-event .eyebrow{color:#ffe29b;font-size:11px;letter-spacing:2px;margin:8px 0}
@@ -141,7 +141,7 @@ button#open{background:#c5a15d;color:#3f1421;border-color:#d6b879}
 .wedding-venue b{font:600 12px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffe29b}
 .wedding-venue span{font-size:17px;color:#fff2db}
 @media(min-width:700px){.wedding-event{background-size:auto 100%}}
-.rsvp{background:#fff4df url('assets/rsvp-background.png') center center / 100% 100% no-repeat;color:#4b1424}
+.rsvp{background:linear-gradient(145deg,#fff4df,#ead4b5);color:#4b1424}
 .rsvp .blessing{display:none}
 .rsvp .eyebrow{color:#9a6630}
 .rsvp h2,.rsvp h3{color:#5a2930}
