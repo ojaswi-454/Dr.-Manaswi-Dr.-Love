@@ -8,15 +8,13 @@ const inviteCopy = document.getElementById('invite-copy');
 const programme = document.getElementById('programme');
 const song = document.getElementById('song');
 const music = document.getElementById('music');
-const connection = navigator.connection;
-const preferPosters = Boolean(connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType || ''));
 if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
   navigator.mediaSession.metadata = new MediaMetadata({
     title: 'Dr. Manaswi & Dr. Love',
     artist: 'Wedding Invitation',
     artwork: [{
-      src: new URL('assets/couple-artwork.png', document.baseURI).href,
-      sizes: '640x800',
+      src: new URL('assets/couple-share.png', document.baseURI).href,
+      sizes: '816x768',
       type: 'image/png'
     }]
   });
@@ -49,12 +47,10 @@ if ('IntersectionObserver' in window) {
       const video = entry.target;
       if (entry.isIntersecting) {
         setVideoPoster(video);
-        if (!preferPosters) {
-          loadVideo(video);
-          video.play().catch(error => {
-            if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
-          });
-        }
+        loadVideo(video);
+        video.play().catch(error => {
+          if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
+        });
       } else if (video.dataset.loaded) {
         video.pause();
       }
@@ -64,12 +60,10 @@ if ('IntersectionObserver' in window) {
 } else {
   backgroundVideos.forEach(video => {
     setVideoPoster(video);
-    if (!preferPosters) {
-      loadVideo(video);
-      video.play().catch(error => {
-        if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
-      });
-    }
+    loadVideo(video);
+    video.play().catch(error => {
+      if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
+    });
   });
 }
 let playing = false;
@@ -111,10 +105,8 @@ function revealInvitation() {
   invitation.hidden = false;
   programme.hidden = false;
   setVideoPoster(namaste);
-  if (!preferPosters) {
-    loadVideo(namaste);
-    namaste.play().catch(() => stage.classList.add('media-fallback'));
-  }
+  loadVideo(namaste);
+  namaste.play().catch(() => stage.classList.add('media-fallback'));
 }
 
 function openDoors() {
