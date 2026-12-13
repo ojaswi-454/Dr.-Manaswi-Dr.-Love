@@ -2,7 +2,7 @@
 
 Static HTML/CSS/JS wedding invitation with a dancing welcome video, animated door-opening video, full-frame namaste invitation, event programme and music controls.
 
-The music player's lock-screen artwork and link-sharing preview use the supplied couple photo in `assets/couple-share.png`.
+The music player's lock-screen artwork and link-sharing preview use the supplied couple photo in `assets/couple-new.jpeg`.
 
 The Ganesh Nimantran event uses `assets/Ganesh-Nimantran-Background.mp4`; its date, ceremony and venue text are in the Ganesh event section of `index.html`.
 
@@ -26,9 +26,40 @@ The invitation and event sections use a phone-first portrait frame, capped at 9:
 
 The invitation uses `assets/madhanya.mp3`, a stereo MP3 encoded at 128 kbps to reduce its download size while remaining compatible across browsers. To replace it, provide an MP3 file that you own or have permission to use with that name. The page attempts muted playback as soon as it opens, then unmutes on the visitor's first interaction. Browsers may block even muted autoplay, and a website cannot override that policy; if playback is blocked, the first interaction starts the song. The music control remains available to pause, resume, or enable sound. Do not upload or redistribute copyrighted recordings without permission.
 
-## GitHub + Netlify
+## Cloudflare Pages deployment
 
-Commit the files to the root of your connected GitHub repository. Netlify should deploy on every commit. For this plain HTML site: build command blank; publish directory `.`.
+Edit the shared invitation in `main`. The wedding-day comments around ceremony
+sections and programme entries tell the build which dates to include.
+
+| Production branch | January dates | Pages project |
+| --- | --- | --- |
+| `main` | 23–28 | `dr-manaswi-dr-love-wedding` |
+| `wedding-27th` | 23, 25, 27, 28 | `wedding-27th` |
+| `wedding-25-27th` | 23, 24, 25, 27 | `wedding-25-27th` |
+
+In each Pages project, set its production branch as listed above, use no
+framework preset, and set the build command to `python3 scripts/build_invitation.py`
+and the output directory to `dist`. Leave the root directory blank and disable
+preview deployments if all builds should come from the production branches.
+If a project name differs from the table, set `INVITATION_URL` to its public URL
+in the production environment for correct link previews.
+
+Release an updated `main` commit to all three projects with one push:
+
+```bash
+git push --atomic origin main main:refs/heads/wedding-27th main:refs/heads/wedding-25-27th
+```
+
+If you merge on GitHub, update local `main` first with `git pull --ff-only origin main`
+while on `main`. Keep the deployment branches in sync by publishing from
+`main` and making shared edits there.
+
+To preview a specific variant locally, build it and serve the generated folder:
+
+```bash
+CF_PAGES_BRANCH=wedding-27th python3 scripts/build_invitation.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
 
 ## Details to confirm
 
