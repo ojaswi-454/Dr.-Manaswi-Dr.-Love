@@ -13,9 +13,9 @@ if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
     title: 'Dr. Manaswi & Dr. Love',
     artist: 'Wedding Invitation',
     artwork: [{
-      src: new URL('assets/couple-share.png', document.baseURI).href,
-      sizes: '816x768',
-      type: 'image/png'
+      src: new URL('assets/couple-new.jpeg', document.baseURI).href,
+      sizes: '649x634',
+      type: 'image/jpeg'
     }]
   });
 }
