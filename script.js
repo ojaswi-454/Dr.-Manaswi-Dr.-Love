@@ -65,31 +65,38 @@ if ('IntersectionObserver' in window) {
   });
 }
 
-let playing = false;
-let playRequest = null;
-let musicControlledByGuest = false;
+let guestInteracted = false;
 let doorFallbackTimer;
 
 function updateMusicButton() {
-  const label = playing ? 'Pause song' : 'Play song';
-  music.classList.toggle('is-off', song.paused);
+  const label = song.muted ? 'Enable sound' : song.paused ? 'Play song' : 'Pause song';
+  music.classList.toggle('is-off', song.muted || song.paused);
   music.setAttribute('aria-label', label);
   music.querySelector('.music-label').textContent = label;
 }
 
-async function playSong() {
-  if (playing) return;
+async function playSong(allowMutedFallback = false) {
   try {
-    if (!playRequest) playRequest = song.play();
-    await playRequest;
-    playing = true;
+    await song.play();
   } catch (error) {
-    playing = false;
-    if (error?.name !== 'NotAllowedError' && error?.name !== 'AbortError') console.error('Unable to play the wedding song.', error);
+    if (allowMutedFallback && !guestInteracted && error?.name === 'NotAllowedError') {
+      song.muted = true;
+      await playSong();
+    } else if (error?.name !== 'NotAllowedError' && error?.name !== 'AbortError') {
+      console.error('Unable to play the wedding song.', error);
+    }
   } finally {
-    playRequest = null;
     updateMusicButton();
   }
+}
+
+function enableSongOnFirstInteraction(event) {
+  if (event.target instanceof Element && event.target.closest('#music')) return;
+  guestInteracted = true;
+  document.removeEventListener('pointerdown', enableSongOnFirstInteraction);
+  document.removeEventListener('keydown', enableSongOnFirstInteraction);
+  song.muted = false;
+  if (song.paused) void playSong();
 }
 
 function revealInvitation() {
@@ -105,7 +112,6 @@ function revealInvitation() {
   programme.hidden = false;
   loadVideo(namaste);
   namaste.play().catch(() => stage.classList.add('media-fallback'));
-  if (!musicControlledByGuest) void playSong();
 }
 
 function openDoors() {
@@ -145,25 +151,26 @@ doors.addEventListener('error', () => {
 });
 
 music.addEventListener('click', () => {
-  musicControlledByGuest = true;
-  if (playing || playRequest) {
-    song.pause();
-  } else {
+  guestInteracted = true;
+  document.removeEventListener('pointerdown', enableSongOnFirstInteraction);
+  document.removeEventListener('keydown', enableSongOnFirstInteraction);
+  if (song.muted || song.paused) {
+    song.muted = false;
     void playSong();
+  } else {
+    song.pause();
   }
 });
 
-song.addEventListener('play', () => {
-  playing = true;
-  updateMusicButton();
-});
-song.addEventListener('pause', () => {
-  playing = false;
-  updateMusicButton();
-});
+song.addEventListener('play', updateMusicButton);
+song.addEventListener('pause', updateMusicButton);
+song.addEventListener('volumechange', updateMusicButton);
+document.addEventListener('pointerdown', enableSongOnFirstInteraction, { passive: true });
+document.addEventListener('keydown', enableSongOnFirstInteraction);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) song.pause();
 });
 
 if (!reducedMotion.matches) dance.play().catch(() => {});
 updateMusicButton();
+void playSong(true);

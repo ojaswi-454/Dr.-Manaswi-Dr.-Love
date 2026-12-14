@@ -24,7 +24,7 @@ The invitation and event sections use a phone-first portrait frame, capped at 9:
 
 ## Add Madhanya
 
-The invitation uses `assets/madhanya.mp3`, a stereo MP3 encoded at 128 kbps to reduce its download size while remaining compatible across browsers. To replace it, provide an MP3 file that you own or have permission to use with that name. The song starts loading when the invitation is revealed or when a guest taps Play song. If the browser blocks playback, the music control starts it on tap. Do not upload or redistribute copyrighted recordings without permission.
+The invitation uses `assets/madhanya.mp3`, a stereo MP3 encoded at 128 kbps to reduce its download size while remaining compatible across browsers. To replace it, provide an MP3 file that you own or have permission to use with that name. The page attempts to play the song when it loads. If the browser blocks autoplay with sound, the page tries muted playback and enables sound on the first interaction. The music control can also start or pause playback. Do not upload or redistribute copyrighted recordings without permission.
 
 ## Cloudflare Pages deployment
 
