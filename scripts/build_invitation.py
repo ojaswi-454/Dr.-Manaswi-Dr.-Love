@@ -40,6 +40,12 @@ def main():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
     (OUTPUT / "index.html").write_text(html, encoding="utf-8")
+    # Pages serves this file at /invitation, giving messaging apps a fresh preview URL.
+    share_html = html.replace(
+        f'property="og:url" content="{public_url}/"',
+        f'property="og:url" content="{public_url}/invitation"',
+    )
+    (OUTPUT / "invitation.html").write_text(share_html, encoding="utf-8")
     for filename in ("style.css", "theme.css", "invitation.css", "script.js"):
         shutil.copy2(ROOT / filename, OUTPUT / filename)
     shutil.copytree(ROOT / "assets", OUTPUT / "assets",
