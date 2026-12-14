@@ -18,13 +18,13 @@ The programme index follows the event videos and uses `assets/Wedding-Programme-
 
 The opening, event, and RSVP pages use native scroll snapping in both directions. With reduced motion enabled, the invitation uses regular scrolling and instant anchor navigation.
 
-Background videos load as each section approaches the viewport, regardless of the browser's Data Saver or network-type setting. Lightweight poster images appear while videos load, and each event has a themed color fallback if its media is unavailable. The door-opening video is attempted when the invitation is opened; reduced-motion settings, playback errors, or an eight-second timeout reveal the invitation as a fallback.
+The dancing cover starts loading immediately. Once it plays, the door clip can preload its metadata. The door animation plays on tap, with the invitation revealed if playback fails or stalls for 20 seconds. Guests who prefer reduced motion can open the invitation directly. Ceremony videos load as their cards enter the viewport, with poster images available while they buffer.
 
 The invitation and event sections use a phone-first portrait frame, capped at 9:16 on wide screens. Wider screens show a solid warm-ivory background around the centered portrait content.
 
 ## Add Madhanya
 
-The invitation uses `assets/madhanya.mp3`, a stereo MP3 encoded at 128 kbps to reduce its download size while remaining compatible across browsers. To replace it, provide an MP3 file that you own or have permission to use with that name. The page attempts muted playback as soon as it opens, then unmutes on the visitor's first interaction. Browsers may block even muted autoplay, and a website cannot override that policy; if playback is blocked, the first interaction starts the song. The music control remains available to pause, resume, or enable sound. Do not upload or redistribute copyrighted recordings without permission.
+The invitation uses `assets/madhanya.mp3`, a stereo MP3 encoded at 128 kbps to reduce its download size while remaining compatible across browsers. To replace it, provide an MP3 file that you own or have permission to use with that name. The song starts loading when the invitation is revealed or when a guest taps Play song. If the browser blocks playback, the music control starts it on tap. Do not upload or redistribute copyrighted recordings without permission.
 
 ## Cloudflare Pages deployment
 

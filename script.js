@@ -13,14 +13,13 @@ if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
     title: 'Dr. Manaswi & Dr. Love',
     artist: 'Wedding Invitation',
     artwork: [{
-      src: new URL('assets/couple-new.jpeg', document.baseURI).href,
-      sizes: '649x634',
+      src: new URL('assets/couple-new.jpeg?v=2', document.baseURI).href,
+      sizes: '474x452',
       type: 'image/jpeg'
     }]
   });
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-song.muted = true;
 function setVideoPoster(video) {
   if (video.dataset.poster) video.poster = video.dataset.poster;
 }
@@ -45,8 +44,7 @@ if ('IntersectionObserver' in window) {
   const backgroundObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       const video = entry.target;
-      if (entry.isIntersecting) {
-        setVideoPoster(video);
+      if (entry.intersectionRatio >= 0.15) {
         loadVideo(video);
         video.play().catch(error => {
           if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
@@ -55,7 +53,7 @@ if ('IntersectionObserver' in window) {
         video.pause();
       }
     });
-  }, { rootMargin: '75% 0px' });
+  }, { threshold: 0.15 });
   backgroundVideos.forEach(video => backgroundObserver.observe(video));
 } else {
   backgroundVideos.forEach(video => {
@@ -69,12 +67,12 @@ if ('IntersectionObserver' in window) {
 
 let playing = false;
 let playRequest = null;
-let userPaused = false;
+let musicControlledByGuest = false;
 let doorFallbackTimer;
 
 function updateMusicButton() {
-  const label = song.muted ? 'Enable sound' : playing ? 'Pause song' : 'Play song';
-  music.classList.toggle('is-off', song.muted || song.paused);
+  const label = playing ? 'Pause song' : 'Play song';
+  music.classList.toggle('is-off', song.paused);
   music.setAttribute('aria-label', label);
   music.querySelector('.music-label').textContent = label;
 }
@@ -87,7 +85,7 @@ async function playSong() {
     playing = true;
   } catch (error) {
     playing = false;
-    if (error?.name !== 'NotAllowedError') console.error('Unable to play the wedding song.', error);
+    if (error?.name !== 'NotAllowedError' && error?.name !== 'AbortError') console.error('Unable to play the wedding song.', error);
   } finally {
     playRequest = null;
     updateMusicButton();
@@ -105,14 +103,13 @@ function revealInvitation() {
   inviteCopy.hidden = false;
   invitation.hidden = false;
   programme.hidden = false;
-  setVideoPoster(namaste);
   loadVideo(namaste);
   namaste.play().catch(() => stage.classList.add('media-fallback'));
+  if (!musicControlledByGuest) void playSong();
 }
 
 function openDoors() {
   if (stage.classList.contains('is-opening') || stage.classList.contains('is-open')) return;
-  void playSong();
   enter.hidden = true;
   if (reducedMotion.matches) {
     revealInvitation();
@@ -122,54 +119,44 @@ function openDoors() {
   enter.disabled = true;
   dance.pause();
   loadVideo(doors);
-  doorFallbackTimer = window.setTimeout(revealInvitation, 8000);
+  waitForDoors();
   doors.play().catch(revealInvitation);
 }
 
-function enableSongAudio() {
-  song.muted = false;
-  song.defaultMuted = false;
-  song.removeAttribute('muted');
-  document.removeEventListener('pointerdown', enableSongAudioFromGesture);
-  document.removeEventListener('keydown', enableSongAudioFromGesture);
-  userPaused = false;
-  if (song.paused) void playSong();
-  updateMusicButton();
+function waitForDoors() {
+  if (!stage.classList.contains('is-opening')) return;
+  window.clearTimeout(doorFallbackTimer);
+  doorFallbackTimer = window.setTimeout(revealInvitation, 20000);
 }
 
-function enableSongAudioFromGesture(event) {
-  const target = event.target;
-  if (target instanceof Element && target.closest('#music')) return;
-  enableSongAudio();
-}
+dance.addEventListener('playing', () => {
+  if (!stage.classList.contains('is-opening') && !stage.classList.contains('is-open')) {
+    doors.preload = 'metadata';
+    loadVideo(doors);
+  }
+}, { once: true });
 
 enter.addEventListener('click', openDoors);
+doors.addEventListener('playing', () => window.clearTimeout(doorFallbackTimer));
+doors.addEventListener('waiting', waitForDoors);
 doors.addEventListener('ended', revealInvitation);
 doors.addEventListener('error', () => {
   if (stage.classList.contains('is-opening')) revealInvitation();
 });
 
 music.addEventListener('click', () => {
-  if (song.muted) {
-    enableSongAudio();
-  } else if (playing) {
-    userPaused = true;
+  musicControlledByGuest = true;
+  if (playing || playRequest) {
     song.pause();
   } else {
-    userPaused = false;
-    playSong();
+    void playSong();
   }
 });
-
-song.addEventListener('canplay', () => {
-  if (song.paused && !userPaused) playSong();
-}, { once: true });
 
 song.addEventListener('play', () => {
   playing = true;
   updateMusicButton();
 });
-song.addEventListener('volumechange', updateMusicButton);
 song.addEventListener('pause', () => {
   playing = false;
   updateMusicButton();
@@ -177,9 +164,6 @@ song.addEventListener('pause', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) song.pause();
 });
-document.addEventListener('pointerdown', enableSongAudioFromGesture, { passive: true });
-document.addEventListener('keydown', enableSongAudioFromGesture);
 
 if (!reducedMotion.matches) dance.play().catch(() => {});
 updateMusicButton();
-playSong();
