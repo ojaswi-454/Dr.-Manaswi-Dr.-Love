@@ -119,6 +119,7 @@ body{background:var(--media-fallback);color:#4b1424}
 #programme>.haldi-event .event-inner{background:rgba(255,244,191,.72);border-color:#b29a5688;box-shadow:0 3px 14px #55452d33;backdrop-filter:blur(1px)}
 #programme>.baraat-event .event-inner{background:rgba(255,235,190,.78);border-color:#c0944f99;box-shadow:0 3px 14px #55452d33;backdrop-filter:blur(1px)}
 #programme>.phere-event .event-inner{background:rgba(255,231,193,.74);border-color:#c49a5d99;box-shadow:0 3px 14px #55452d33;backdrop-filter:blur(1px)}
+.phere-divider{width:60%;margin:.6em auto;border:0;border-top:1px solid #c49a5d99}
 #programme>.vidaai-event .event-inner{background:rgba(255,248,235,.78);border-color:#b68c5488;box-shadow:0 3px 14px #55452d33;backdrop-filter:blur(1px)}
 #programme>.event .details,#programme>.event .schedule div,#programme>.haldi-event .haldi-details{font-size:clamp(14px,3.4cqw,18px);line-height:1.2}
 #programme>.event .event-time{font-size:clamp(14px,3.4cqw,18px)}

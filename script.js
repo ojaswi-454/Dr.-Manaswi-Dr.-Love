@@ -40,31 +40,27 @@ document.querySelectorAll('video:not([data-src])').forEach(video => {
 });
 
 const backgroundVideos = [...programme.querySelectorAll('video[data-src]')];
-const connection = navigator.connection;
+
+function preloadBackground(video) {
+  video.preload = 'auto';
+  loadVideo(video);
+}
 
 function playBackground(video) {
-  const usePherePoster = video.closest('.phere-event') &&
-    (connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType));
-  if (usePherePoster) {
-    setVideoPoster(video);
-    video.pause();
-    return;
-  }
-
-  loadVideo(video);
+  preloadBackground(video);
   video.play().catch(error => {
     if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
   });
 }
 
 if ('IntersectionObserver' in window) {
-  const posterObserver = new IntersectionObserver(entries => {
+  const preloadObserver = new IntersectionObserver(entries => {
     entries.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;
-      setVideoPoster(target);
-      posterObserver.unobserve(target);
+      preloadBackground(target);
+      preloadObserver.unobserve(target);
     });
-  }, { rootMargin: '650px 0px' });
+  }, { rootMargin: `${window.innerHeight}px 0px` });
 
   const backgroundObserver = new IntersectionObserver(entries => {
     entries.forEach(({ target, intersectionRatio }) => {
@@ -74,7 +70,7 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.15 });
 
   backgroundVideos.forEach(video => {
-    posterObserver.observe(video);
+    preloadObserver.observe(video);
     backgroundObserver.observe(video);
   });
 }
@@ -124,7 +120,7 @@ function revealInvitation() {
   inviteCopy.hidden = false;
   invitation.hidden = false;
   programme.hidden = false;
-  if (!('IntersectionObserver' in window)) backgroundVideos.forEach(setVideoPoster);
+  if (!('IntersectionObserver' in window)) backgroundVideos.forEach(playBackground);
   loadVideo(namaste);
   namaste.play().catch(() => stage.classList.add('media-fallback'));
 }
@@ -160,7 +156,7 @@ dance.addEventListener('playing', () => {
 enter.addEventListener('click', openDoors);
 doors.addEventListener('playing', () => {
   window.clearTimeout(doorFallbackTimer);
-  if (backgroundVideos[0]) setVideoPoster(backgroundVideos[0]);
+  if (backgroundVideos[0]) preloadBackground(backgroundVideos[0]);
 });
 doors.addEventListener('waiting', waitForDoors);
 doors.addEventListener('ended', revealInvitation);

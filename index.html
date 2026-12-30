@@ -22,14 +22,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="invitation.css?v=72">
+<link rel="stylesheet" href="invitation.css?v=73">
 </head>
 <body>
 <audio id="song" src="assets/madhanya.mp3" loop preload="auto" playsinline></audio>
 <button class="music" id="music" type="button" aria-label="Play song"><span class="music-icon" aria-hidden="true">♫</span> <span class="music-label">Play song</span></button>
 <main>
 <section class="stage" aria-label="Dr. Manaswi and Dr. Love's wedding invitation">
-  <video id="dance" src="assets/wedding-dance.mp4?v=3" poster="assets/wedding-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="dance" src="assets/wedding-dance.mp4?v=4" poster="assets/wedding-poster.jpg?v=4" muted loop playsinline preload="auto" aria-hidden="true"></video>
   <video id="doors" data-src="assets/wedding-door-opening.mp4?v=3" data-poster="assets/wedding-door-opening-poster.jpg" muted playsinline preload="none" aria-hidden="true"></video>
   <video id="namaste" data-src="assets/Wedding-Namaste-Full-Frame.mp4?v=3" data-poster="assets/wedding-namaste-poster.jpg" muted playsinline preload="none" aria-hidden="true"></video>
   <button id="enter" type="button"><span class="action">Tap to open invitation</span></button>
@@ -164,31 +164,24 @@
 </section>
 <!-- /wedding-day -->
 
-<!-- wedding-day:27 -->
-<section class="event phere-event" aria-label="Panigrahan Sanskar &amp; Phere">
-  <video class="event-background" data-src="assets/Phere-and-Vidaai.mp4" data-poster="assets/phere-and-vidaai-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
+<section class="event phere-event" aria-labelledby="phere-title">
+  <video class="event-background" data-src="assets/Phere-and-Vidaai.mp4?v=2" data-poster="assets/phere-and-vidaai-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
   <div class="event-inner">
     <p class="eyebrow">Wednesday, 27 January 2027</p>
-    <h2>Panigrahan Sanskar &amp; Phere</h2>
+    <h2 id="phere-title">Panigrahan Sanskar</h2>
     <div class="details">
       <b class="event-time">Midnight</b>
     </div>
-  </div>
-</section>
-<!-- /wedding-day -->
-
-<!-- wedding-day:28 -->
-<section class="event vidaai-event" aria-label="Vidaai Ceremony">
-  <video class="event-background" data-src="assets/Vidaai-Background.mp4?v=3" data-poster="assets/vidaai-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
-  <div class="event-inner">
+    <!-- wedding-day:28 -->
+    <hr class="phere-divider">
     <p class="eyebrow">Thursday, 28 January 2027</p>
     <h2>Vidaai Ceremony</h2>
     <div class="details">
       <b class="event-time">5:00 AM</b>
     </div>
+    <!-- /wedding-day -->
   </div>
 </section>
-<!-- /wedding-day -->
 
 <section class="event programme-index-event" aria-label="Wedding programme index">
   <video class="event-background" data-src="assets/Wedding-Programme-Board.mp4?v=3" data-poster="assets/programme-poster.jpg" loop muted playsinline preload="none" aria-hidden="true"></video>
@@ -237,7 +230,7 @@
         <li class="programme-row"><span class="programme-label">Haldi Ceremony</span><span class="programme-dots" aria-hidden="true"></span><span class="programme-value">10:30 AM</span></li>
           <li class="programme-row"><span class="programme-label">Welcome of Baraat</span><span class="programme-dots" aria-hidden="true"></span><span class="programme-value">7:00 PM</span></li>
           <li class="programme-row"><span class="programme-label">Reception &amp; Dinner</span><span class="programme-dots" aria-hidden="true"></span><span class="programme-value">7:30 PM</span></li>
-          <li class="programme-row"><span class="programme-label">Panigrahan Sanskar &amp; Phere</span><span class="programme-dots" aria-hidden="true"></span><span class="programme-value">Midnight</span></li>
+          <li class="programme-row"><span class="programme-label">Panigrahan Sanskar</span><span class="programme-dots" aria-hidden="true"></span><span class="programme-value">Midnight</span></li>
         </ul>
       </div>
       <!-- /wedding-day -->
@@ -267,6 +260,6 @@
 </section>
 </div>
 </main>
-<script src="script.js?v=21" defer></script>
+<script src="script.js?v=22" defer></script>
 </body>
 </html>
