@@ -13,15 +13,15 @@ if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
     title: 'Dr. Manaswi & Dr. Love',
     artist: 'Wedding Invitation',
     artwork: [{
-      src: new URL('assets/couple-new.jpeg?v=3', document.baseURI).href,
-      sizes: '906x948',
+      src: new URL('assets/couple-new.jpeg?v=4', document.baseURI).href,
+      sizes: '960x1280',
       type: 'image/jpeg'
     }]
   });
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function setVideoPoster(video) {
-  if (video.dataset.poster) video.poster = video.dataset.poster;
+  if (video.dataset.poster && !video.hasAttribute('poster')) video.poster = video.dataset.poster;
 }
 
 function loadVideo(video) {
@@ -39,29 +39,43 @@ document.querySelectorAll('video:not([data-src])').forEach(video => {
   else video.addEventListener('loadeddata', markReady, { once: true });
 });
 
-const backgroundVideos = [...document.querySelectorAll('#programme video[data-src]')];
+const backgroundVideos = [...programme.querySelectorAll('video[data-src]')];
+const connection = navigator.connection;
+
+function playBackground(video) {
+  const usePherePoster = video.closest('.phere-event') &&
+    (connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType));
+  if (usePherePoster) {
+    setVideoPoster(video);
+    video.pause();
+    return;
+  }
+
+  loadVideo(video);
+  video.play().catch(error => {
+    if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
+  });
+}
+
 if ('IntersectionObserver' in window) {
+  const posterObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      setVideoPoster(target);
+      posterObserver.unobserve(target);
+    });
+  }, { rootMargin: '650px 0px' });
+
   const backgroundObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const video = entry.target;
-      if (entry.intersectionRatio >= 0.15) {
-        loadVideo(video);
-        video.play().catch(error => {
-          if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
-        });
-      } else if (video.dataset.loaded) {
-        video.pause();
-      }
+    entries.forEach(({ target, intersectionRatio }) => {
+      if (intersectionRatio >= 0.15) playBackground(target);
+      else if (target.dataset.loaded) target.pause();
     });
   }, { threshold: 0.15 });
-  backgroundVideos.forEach(video => backgroundObserver.observe(video));
-} else {
+
   backgroundVideos.forEach(video => {
-    setVideoPoster(video);
-    loadVideo(video);
-    video.play().catch(error => {
-      if (error?.name !== 'AbortError') console.warn('Unable to play an event background video.', error);
-    });
+    posterObserver.observe(video);
+    backgroundObserver.observe(video);
   });
 }
 
@@ -110,6 +124,7 @@ function revealInvitation() {
   inviteCopy.hidden = false;
   invitation.hidden = false;
   programme.hidden = false;
+  if (!('IntersectionObserver' in window)) backgroundVideos.forEach(setVideoPoster);
   loadVideo(namaste);
   namaste.play().catch(() => stage.classList.add('media-fallback'));
 }
@@ -143,7 +158,10 @@ dance.addEventListener('playing', () => {
 }, { once: true });
 
 enter.addEventListener('click', openDoors);
-doors.addEventListener('playing', () => window.clearTimeout(doorFallbackTimer));
+doors.addEventListener('playing', () => {
+  window.clearTimeout(doorFallbackTimer);
+  if (backgroundVideos[0]) setVideoPoster(backgroundVideos[0]);
+});
 doors.addEventListener('waiting', waitForDoors);
 doors.addEventListener('ended', revealInvitation);
 doors.addEventListener('error', () => {

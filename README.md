@@ -12,13 +12,13 @@ The Sagai and Sangeet section uses `assets/Sagai-and-Sangeet-Background.mp4` and
 
 The Haldi section follows Sagai and Sangeet and uses `assets/Haldi-Background.mp4`.
 
-After Haldi, the Baraat and Varmala section uses `assets/Baraat-and-Varmala-Background.mp4` and lists the welcome, reception and dinner details. The Phere and Vidaai sections use `assets/Phere-Background.mp4` and `assets/Vidaai-Background.mp4`; Phere is scheduled at midnight and Vidaai is dated 28 January 2027.
+After Haldi, the Baraat and Varmala section uses `assets/Baraat-and-Varmala-Background.mp4` and lists the welcome, reception and dinner details. The Phere and Vidaai sections use `assets/Phere-and-Vidaai.mp4` and `assets/Vidaai-Background.mp4`; Phere is scheduled at midnight and Vidaai is dated 28 January 2027.
 
 The programme index follows the event videos and uses `assets/Wedding-Programme-Board.mp4` to group all events by date from 23 to 28 January 2027. The RSVP section uses `assets/Wedding-RSVP-Board.mp4` behind the family details.
 
 The opening, event, and RSVP pages use native scroll snapping in both directions. With reduced motion enabled, the invitation uses regular scrolling and instant anchor navigation.
 
-The dancing cover starts loading immediately. Once it plays, the door clip can preload its metadata. The door animation plays on tap, with the invitation revealed if playback fails or stalls for 20 seconds. Guests who prefer reduced motion can open the invitation directly. Ceremony videos load as their cards enter the viewport, with poster images available while they buffer.
+The dancing cover starts loading immediately. Once it plays, the door clip can preload its metadata. The door animation plays on tap, with the invitation revealed if playback fails or stalls for 20 seconds. Guests who prefer reduced motion can open the invitation directly. Ceremony posters load ahead of the scroll position. Videos load as their cards enter the viewport. The Panigrahan Sanskar & Phere card uses its poster alone if the browser reports Data Saver or a 2G connection.
 
 The invitation and event sections use a phone-first portrait frame, capped at 9:16 on wide screens. Wider screens show a solid warm-ivory background around the centered portrait content.
 
